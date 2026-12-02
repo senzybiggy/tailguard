@@ -1,0 +1,3117 @@
+{
+  "generatedAt": "2026-12-02T17:30:57.642Z",
+  "network": "devnet",
+  "kind": "live-snapshot",
+  "fetchedAt": "2026-12-02T17:29:00.763Z",
+  "window": {
+    "startUtc": "2026-12-02T14:28:58.000Z",
+    "endUtc": "2026-12-02T17:28:58.000Z",
+    "label": "the last 3 hours, fetched 2026-12-02T17:29:00.763Z UTC"
+  },
+  "dataSource": {
+    "provider": "CoinGecko Pro API (Analyst plan) via the custom.coingecko connector — the agent never holds the API key",
+    "endpoints": [
+      "GET /api/v3/simple/price (current prices)",
+      "GET /api/v3/coins/solana/market_chart/range (recent history)",
+      "GET /api/v3/coins/jupiter-exchange-solana/market_chart/range (recent history)",
+      "GET /api/v3/coins/bonk/market_chart/range (recent history)"
+    ],
+    "granularity": "5 minutes (the Pro API granularity for a 3-hour range)",
+    "fetchedAt": "2026-12-02T17:29:00.763Z",
+    "attribution": "Live data by CoinGecko API"
+  },
+  "notes": [
+    "This is a snapshot of one live pass over real prices, taken at the fetch time above. It is not a continuous feed — run `npm run live` in agent/ to take a fresh one.",
+    "Any live decision shown as waiting for approval is part of this snapshot record. Approvals happen in the interactive server flow, not from a snapshot."
+  ],
+  "watchlist": [
+    {
+      "assetId": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "priceUsd": 72.11,
+      "priceText": "$72.11",
+      "observedAt": 1796232534000,
+      "source": "coingecko-live",
+      "statText": "-1.45% in 24h"
+    },
+    {
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "priceUsd": 0.238162,
+      "priceText": "$0.238",
+      "observedAt": 1796232516000,
+      "source": "coingecko-live",
+      "statText": "-2.88% in 24h"
+    },
+    {
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "priceUsd": 0.00000217,
+      "priceText": "$0.00000217",
+      "observedAt": 1796232516000,
+      "source": "coingecko-live",
+      "statText": "-0.67% in 24h"
+    }
+  ],
+  "rules": [
+    {
+      "id": "sol-move-3pct-60m",
+      "assetId": "solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 3,
+      "actionUsd": 25,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "jup-move-5pct-60m",
+      "assetId": "jupiter-exchange-solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 5,
+      "actionUsd": 75,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "bonk-vol-8pct-30m",
+      "assetId": "bonk",
+      "type": "volatility_spike",
+      "windowMinutes": 30,
+      "thresholdPct": 8,
+      "actionUsd": 10,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    }
+  ],
+  "decisions": [
+    {
+      "id": "live-dec-1",
+      "timestamp": 1796221800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.93600571997817,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.94. This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"sol-move-3pct-60m\". Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d97130f4915868d8110fa93520c6bb703ee14aef1ccb1d59825f6b52c4e39ec3",
+      "anchorTx": "4ngK8pvQV9NecpmgPsqQ7SGuLJ5YcBBhhuTc3D71qZToE3vV6XYRDvEJUP5tHgo3aTSWHqm4vXdnvCNJysKXSSJa",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-2",
+      "timestamp": 1796221800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24048098294227474,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.240481. This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"jup-move-5pct-60m\". Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "76193812475d9b1e266cab95b60d662c5b294c73a4affabc69f5808dca6a67bd",
+      "anchorTx": "dmrLP19RyYjrfDWxNJ5JA1vqJNUm75fdBW8wuMsiz2b4WhsFQhZ62nVQASTStw6hheby2fXeWMTZB4YVWdV7zt7",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-3",
+      "timestamp": 1796221800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021672670289532977,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "357fdce61e19a7f1ab9e4b194cc586a45a8dec3435df5eba4a20beca544d0b10",
+      "anchorTx": "9eN17u5AZ7f1ZPKpfm634pJZA39fTZxGZH6sr81FY8vR4JZU3iXrmRbMn2bdFnuG77P7yvHxNJV44FDKcPESfoB",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-4",
+      "timestamp": 1796222100000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.12703260062511,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.26555113636771244,
+        "rangePct": 0.26519901686625025,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.13 and has moved +0.27% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ca99f629e88b2b6766e57073fdc554092716be2e950e2b53b1a252a75f3af208",
+      "anchorTx": "25z3fxSCduHVL7xhSWddCddxHMm47Vob75gGXZ9VqFd7yG9mDBFSRwNvLW5tSAuDTRG9kqnnkJhXHS1mrwJTELTo",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-5",
+      "timestamp": 1796222100000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24187140782627442,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.5781849637288945,
+        "rangePct": 0.5765182926881597,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.241871 and has moved +0.58% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "a05e2b5c9fd893ddec049f70aa9636da76c30d280075a86dc39d6c40c09ea640",
+      "anchorTx": "2cAfbzR1ExmqZBGZZMLELR6GFQLzzppMew13HGE4zS35Xqmq6iBgbA1g1vReYajH3S4aAeXiU5vuKf48gZmohvsX",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-6",
+      "timestamp": 1796222100000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021781840039499676,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 0.5037208083187783,
+        "rangePct": 0.5024553223132797,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.50% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f7102e39d6b004bbf5d5e1a9b5c886b9f0bb9bffcc7bcb8c57272783c9bae5bf",
+      "anchorTx": "5DZKXqFmJjTiXVqZQvefVEnyBPpWvCa1P3fNgF26DmyK4bCVVs4Vh6vSFdncvNMyQQTXcgwh5RnUeihoaL7uNL4Z",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-7",
+      "timestamp": 1796222400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.9076421161384,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.03942893903530617,
+        "rangePct": 0.30475037265667526,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.91 and has moved -0.04% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5afa931852858355c7cd5e8ae2e27a9c7322f8241d5812bfa4cd0e303dd009f9",
+      "anchorTx": "2N3gh2LySPDiarMQei5N9H7gNLePFy4ovFqtHDepV4rJWTydsYBRUPcmhQu5qAve79hg3ThBFLPrcS7gQ23e5FmZ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-8",
+      "timestamp": 1796222400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24132686771744105,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.3517470549300599,
+        "rangePct": 0.5763982597381285,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.241327 and has moved +0.35% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "398a7d2facc0766f297b071cbc2a227997c94efc72f996c4b8974902fe07c027",
+      "anchorTx": "4aPrTcbCtEVao6hxv1WBygLrX4Ebhz88kT3jEnaPU9YFMry2u2ZkWDk1h8y8yTVs1AhabQC5rWYqs7E7g3ziwZ9P",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-9",
+      "timestamp": 1796222400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002174540971716516,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 0.33562743612314605,
+        "rangePct": 0.5023154164422885,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.50% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "147249bc314dec4e00c677c00952704c762964e42a2fce4f5e02e8d8f77e3ac6",
+      "anchorTx": "vpme9LyeW8cZFqh7uaHE8fJ9i4rfSHUkAgDAZ5sUbcxbz6A7ZSbJpL5pC3Jqa2CwEX6nV577Uj5EJQP9UEyX7hC",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-10",
+      "timestamp": 1796222700000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.90468026225224,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.043546284523867385,
+        "rangePct": 0.30895640089929916,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.90 and has moved -0.04% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "707c6d820827d637fecacc997cc6445cd223bd1c95d2bb2fec9e60155b6ade88",
+      "anchorTx": "WbJyb7hhWLmQ6yZQTJXRmr5EHtB4nJgew4Gks3W3oLo8Kv6YFqSvC6RC7S7S3CrH2REgJy9Wejtmt23N1UiY53x",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-11",
+      "timestamp": 1796222700000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2413432242833996,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.35854865968002025,
+        "rangePct": 0.5763284934085616,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.241343 and has moved +0.36% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "3e40beef21fa86e04bcd2c6cf78634c38531fb887ebe2148af61fe4426b3cac9",
+      "anchorTx": "2TtA6K4wYXRCeQapiCwUwsHENDb8m5GdRmtf6i6JcA7diKmQTYEAQnA35i12P3rN5eKqVbM9ZXDzre6AwTmkqzuA",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-12",
+      "timestamp": 1796222700000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021795961979583457,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 0.5688809380818429,
+        "rangePct": 0.566885177456756,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.57% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "8ddf92ec03cf7be4a3dcd0648009c11f258942d5612edf1bae0906aab053e49a",
+      "anchorTx": "4PNWv2aCPpQBHJhq4FpBGspiEnXwLXTq7ghaWTn2mEJ5cYi8sWoFRtwcP7aCU6eYjSZEr6Vu1U5gPP9a3gZeyXmA",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-13",
+      "timestamp": 1796223000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.03741723796769,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.14097463012372174,
+        "rangePct": 0.30889753296257877,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.04 and has moved +0.14% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "6477872c0313aa01730716859e2f2abee4ba4bce7e33822ec837f2bac319320d",
+      "anchorTx": "3kP68jFhc62pUKfWozhQWEXqbnjiHm5FhYZoNQgHsU7hr8x3B9NqBDR4jqpo6rijz3w3yYSwCcJCiyBVRiFFmBJ8",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-14",
+      "timestamp": 1796223000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24175884855177787,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.5313790695083244,
+        "rangePct": 0.5760881644056682,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.241759 and has moved +0.53% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "57a8aaaaba0c026098181fcf6e93fc4684265327ff48a434957897cb40aa7b00",
+      "anchorTx": "57F6kJ1qEBwVjpthQYsboQ2sVVZt57Zn2kzs8EnjPMyws2fSDrkx8K788jEaes1gS1Bmcdta1kLd2cuyNKR76zkd",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-15",
+      "timestamp": 1796223000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021801314289881065,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 0.593577065629137,
+        "rangePct": 0.5912100895267656,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.59% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "250cb109df9babdf4e5bf4fcdf485600644d47802960dafdd5a3b1df7e9158a5",
+      "anchorTx": "3QuMXSaCUXZube3gC1FrDhFsDus75cPt9kTbu65Fku2vbz9tKFkUu1kb21CvMLb3imXyqcKt4nusSqXtduqtbqpf",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-16",
+      "timestamp": 1796223300000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.34387272121894,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.5669858885805509,
+        "rangePct": 0.6096273475000926,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.34 and has moved +0.57% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "417f88ff120a1d01f37c21e696bd469f0507cd86d2f0c38a4c1733b607112f35",
+      "anchorTx": "3KXUX9s6zwC2iem4Gwr4tBH36tveLxaFBZ5NLArYkpVZFLNx4AaHFa8mmWjLxhGaYks5qTXKSm5Un8rAg8zomHKQ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-17",
+      "timestamp": 1796223300000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2430468011801277,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 1.0669526573204577,
+        "rangePct": 1.0618437511319285,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.243047 and has moved +1.07% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "97f6ee3790e4892e4d8498c22a1765ec3caac3c43d3db2f6528b50a59ac1e6fa",
+      "anchorTx": "2UxZoAbQjNuyPDPhKoe8D1tyC2jef67G3tL9DhBoDW4Ze1DdcfStJN4yckizKniZiXd1XfCQSgEUdyN4w2eFc2Ah",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-18",
+      "timestamp": 1796223300000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002190813149522707,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 1.0864429834832638,
+        "rangePct": 1.0808796074545761,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.08% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "9225ea6da50abb1726c99bb5340b7f972db1ff24fe34e3aec17a7f0fe4c57cc9",
+      "anchorTx": "3J6XYXL2BMo5wNyxUikcwazsRiCXsDa9wJw9c8w8PnuaLRr2LQ3vUtKL54HfmSf7ugseosAUwMuzubTwY53UjbFK",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-19",
+      "timestamp": 1796223600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.19918693379412,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.36585463869154405,
+        "rangePct": 0.6094383261461178,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.20 and has moved +0.37% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "c5429b144ebb37c8d952a08ba7ec8d0a65bdbaab7a290f7cab7cc22dafa40b66",
+      "anchorTx": "64BYJ3UweT4XL3oBUv7wsKZh1mDpyTn8kEaqcAL8Zo1MgrecRLorVNZnu8W4ERJVvg5YJBkZ4QP9bykWiHbpLiov",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-20",
+      "timestamp": 1796223600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24249776530162226,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.8386452577963842,
+        "rangePct": 1.0613043083656895,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.242498 and has moved +0.84% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "282e3ceb13da55deea1319f6c99331802b6fa1b0207a67fbc18038a6e56add29",
+      "anchorTx": "bhm8yvH9Ee2qBfTXwSi968uJhu8nwP2VAhHeRDXD3qctsgRTj9vginhTaU2ehnWxMGXWkF1T9NSJdP2SJuQXcfX",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-21",
+      "timestamp": 1796223600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002185071206959313,
+        "windowStartPriceUsd": 0.0000021672670289532977,
+        "movePct": 0.8215036619005868,
+        "rangePct": 1.0804085116196829,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.08% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "10f569e5f7159399b8865db508f40c2ed7c16f1a843220fb11fc5fe9bd072381",
+      "anchorTx": "4upSsuLhwp47E3ZBdA57TKHPmX6jAFCHUBAPkcrU4RiviQfLyT2tDHJhhftbrSrEgnV33gg29yF4h8wLfMmvRYEj",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-22",
+      "timestamp": 1796223900000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.09010592070365,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.21421845595005484,
+        "rangePct": 0.6094119143960897,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.09 and has moved +0.21% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "b59f53952787b2f498aac378ac4c3e2b5affb3de25e9b9352c9d9879091dbca7",
+      "anchorTx": "6THoopFYWG5bm7NRGhz2iYizQZ5bd5DmfmfxDwf1siVpnJoD4rwESzQTjddgydVoKAqvRFuoge5pBCNEprUmLbx",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-23",
+      "timestamp": 1796223900000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24165305302069537,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.487385765011603,
+        "rangePct": 1.0613634597254604,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.241653 and has moved +0.49% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "7ce5d26461c647c2e90e2664ba223efa94e0145865bcd84af2a327471eaf64c4",
+      "anchorTx": "63gBgLTFXAc7RaRYZqRzcxoZMyjtfAsUg3cHwoBBnYYVyxqgXTfWvowz1wMZuP83mX583AUdKBRS1dezAx6jNpUC",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-24",
+      "timestamp": 1796223900000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021845031167736522,
+        "windowStartPriceUsd": 0.0000021781840039499676,
+        "movePct": 0.2901092291663788,
+        "rangePct": 0.745802641011805,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.75% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "861858e48ac6aceae5a50ec19264ade4cd43db07671f9fb9557dc3a0a2df8777",
+      "anchorTx": "64VdRDzJp9ZSZMQXg5HJdmBd7bpD1q527syL88eNNpjLq651H2pJdTUkYZEj2gSv9WqUnpRRqjod1WcihwfUPRro",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-25",
+      "timestamp": 1796224200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.97162770692374,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": 0.049518994819138816,
+        "rangePct": 0.6095027037227078,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.97 and has moved +0.05% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "677fbaa9dabc06ce7e1fdd25041dfd2a6cee1df5593367eb5fdde1bf9d907b5b",
+      "anchorTx": "aU2iLGnn7NYsKmu2t9Ru5AwCB4bcSzzYQMDoCHSP7bEiPywcvdojmE4ter7mjKAtsDe45gEGGzbgM6nRTQ8UwqA",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-26",
+      "timestamp": 1796224200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24053342931823515,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": 0.021808949430734203,
+        "rangePct": 1.0619559746617884,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.240533 and has moved +0.02% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "8c1f5022bc734ee106ec7d722970720a0266bbfc9d1840fdbfb8fea7c6ea8b8a",
+      "anchorTx": "2M39yfXDF2Y7nDxnMztZuiM51PacDgykARSFAf6cJBfDhEwomnDdRuAM1pXm196xY47nAWhJJuM5QQnD6H7ykmsG",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-27",
+      "timestamp": 1796224200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021735351225891124,
+        "windowStartPriceUsd": 0.000002174540971716516,
+        "movePct": -0.04625569904114156,
+        "rangePct": 0.7921448388638763,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.79% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ea166bb68545af608764765f4e481e3ef334c1cc5044709102ba1aaac29fc3c2",
+      "anchorTx": "5Zgm6qrnnYJemUovoKmeZTN6YCsL55Vw3ykFMfyBcaU5ncbkCzWT9XNXQJ3gPCzSxsBawL1C2Bn4PNLGvPtW2nyq",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-28",
+      "timestamp": 1796224500000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.84944851106609,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.12032529196716907,
+        "rangePct": 0.686350425006566,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.85 and has moved -0.12% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5f6e5e5a2e733e9de0ca04081586adba7ba7575798fe8193ec375be5af585d64",
+      "anchorTx": "4ez9vt9J8v8Tj1L3ucEtoL1aQuwES4VWL2YBBdRa82Diti9boUq7774qZyWkL1X4XVLQLkyJxpHQc5HZ1u5Pv3Gy",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-29",
+      "timestamp": 1796224500000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2395537643028567,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": -0.38556838385870373,
+        "rangePct": 1.4469516029249048,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239554 and has moved -0.39% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "72e38c6f6b2d9d7c7e64260ee06352041cf490002d85bd026064bf5c748cb9ad",
+      "anchorTx": "4nGfyasVcvmGYSje5BPWUBP8pP3FRxcQXcDVjMRJBGYaRAtDkghtMmBPmroea3Aa5Hd3LgnixpEBqK6aCRmvBy6a",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-30",
+      "timestamp": 1796224500000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021689890594899244,
+        "windowStartPriceUsd": 0.0000021795961979583457,
+        "movePct": -0.48665612824784393,
+        "rangePct": 1.0009319319158099,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.00% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ff67f5f5785597914f27b09f27005e056f765d02c5a97a37cf2bf7889b047b3e",
+      "anchorTx": "3DKqu4jd3BQwqfHYPdK3zvqTq9DNSK3e9Ki5UmPfHc6uQq9nEHZvfrHmRy3pv2hFaE2YVoEjK7QXwby9so6rcbTr",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-31",
+      "timestamp": 1796224800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.82631371675886,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.15248553505500578,
+        "rangePct": 0.718656520913367,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.83 and has moved -0.15% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d9b7835381d0e94dc6933202b4f0090a76aa39807a84043cf9739dda6c5196e0",
+      "anchorTx": "24mjH8YQeszGfHqSfTdwDHVU9xzqsGGmCmrrhH6kUPaEgjgnJrM9spxWe38GA4m82gJULFNA7mVn1Pz6w318a3MR",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-32",
+      "timestamp": 1796224800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.238810386337644,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": -0.6946896940419368,
+        "rangePct": 1.7566050559306574,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238810 and has moved -0.69% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "3334d79c54f4d0318d2f7b15bd974a031fd7c79e514bf411f419c5d5df46363f",
+      "anchorTx": "2hWLFwUudmkrjiycnXWVVdJKEAzqgK9vZwcNyMSh5ru93KQA1sS6Tui8YwWWcXEfYx7oKDN2WLByxEDK43n4TPRa",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-33",
+      "timestamp": 1796224800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021573644757003877,
+        "windowStartPriceUsd": 0.0000021801314289881065,
+        "movePct": -1.0442926965318737,
+        "rangePct": 1.536315323813287,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.54% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "fd4d1c3da18fc4dbf7707635b0cc0a089b9062365cc0fcf05d7038a50f5e8e76",
+      "anchorTx": "4L6xWAx4bLaP43qkAc3RAUw5daGxpquTykUD4tavq8TBCDi2FaJwUSasMogZhszNj4t19yYJHEmXwqXZrxx3YVeU",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-34",
+      "timestamp": 1796225100000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.9146236833401,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.029723691806445105,
+        "rangePct": 0.7187421435330111,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.91 and has moved -0.03% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "542ad0322b34fb1b8c18820c99961b18b468e09049f1ce24341973724adfe074",
+      "anchorTx": "2egPTemqV4bkZ4gpHSGdhrFdFhwbyUeMo9FoFn2BSAdCLWDNAkbK3z4x3zaY6Pp1u8AG8hmTKg548gejXe75m4eW",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-35",
+      "timestamp": 1796225100000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23909989632703305,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": -0.5743018006430936,
+        "rangePct": 1.757862810818875,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239100 and has moved -0.57% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "80d6b882372da861a336ac9ecc02e41e9fedba48d1e1c03fdf8dd0672e537a5c",
+      "anchorTx": "394cmmJE56dNY1mAP6kpFfi3Jc9dcxMnmAvZAEdwDRWSm6Xn4D8jTgnWxpayLua8SGdmisogXdfWsvDDUHSXvnLZ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-36",
+      "timestamp": 1796225100000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002163485386604429,
+        "windowStartPriceUsd": 0.000002190813149522707,
+        "movePct": -1.247379902034624,
+        "rangePct": 1.5379951694917193,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.54% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "337530212fd9af33f86423f0ecd46e5c0c3a58b26c5a6bae806347bff7c52f73",
+      "anchorTx": "2cCMtEL7eZtvCVwiRWQr2P3TnVD2NM389ghZTWzKpZ6tcfiuuESTDDoem9cL1h571ETDiVZY8t2U9Ysi4d2bwWYz",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-37",
+      "timestamp": 1796225400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.8039386523271,
+        "windowStartPriceUsd": 71.93600571997817,
+        "movePct": -0.18358965907164151,
+        "rangePct": 0.749979023369594,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.80 and has moved -0.18% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "a3200b1d66654467d5ff181a61f3a3e17d06f2aa03cd3e6b6bb0b7ac7ff815be",
+      "anchorTx": "42KH1MewXB2yYVt9pL6H8Wc76qHYW7tBq3kH8QSyZPsVg9goGfX5zVXF7tZsVKPGpW4ZzdYDGca42HjAopeBYFMw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-38",
+      "timestamp": 1796225400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23855528261190015,
+        "windowStartPriceUsd": 0.24048098294227474,
+        "movePct": -0.80077031739214,
+        "rangePct": 1.8651700989208855,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238555 and has moved -0.80% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "e4331653bf0178e8ac4898fa25e38d5f2a2b07eba31e8c963f394df3cce44aa3",
+      "anchorTx": "52PNUpYZzvEgm5yKhVuKYHACSUcVhcJMrM48gaYVTzwaRih7KtVW7kE7KLxwCBmC94bcyMFnvvfaF2xsKuCFjhPW",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-39",
+      "timestamp": 1796225400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021582462164488587,
+        "windowStartPriceUsd": 0.000002185071206959313,
+        "movePct": -1.2276483450524849,
+        "rangePct": 1.2767074882282725,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.28% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "bd807cfabd61cb68d0d438d7fc7791c807ed393433194371a0e9bf1da9a2cff1",
+      "anchorTx": "2mn6KtBk1nWYdVt6BEAFvNCfoukgB3uLFqzYm93uu8wQaEQMEB82QtAAruzrQboGJVovgemzezQMkMpDJeNU5AMD",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-40",
+      "timestamp": 1796225700000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.83817116332234,
+        "windowStartPriceUsd": 72.12703260062511,
+        "movePct": -0.400489839783409,
+        "rangePct": 0.7500574298269156,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.84 and has moved -0.40% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ff5a38535ce8e59ca7f8a7de10ea23cb270039495ad3c0a1ae10e2594a6e7359",
+      "anchorTx": "L322TxnRa9UWDUgJBuBTR3dfE7NUse5JyeEmJ38CM5ZCXJeCVeoAx45ov4semswAso9Z1PeRJ4nFzs8ViLQHw2b",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-41",
+      "timestamp": 1796225700000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2386983452153041,
+        "windowStartPriceUsd": 0.24187140782627442,
+        "movePct": -1.31187999420312,
+        "rangePct": 1.866232799223481,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238698 and has moved -1.31% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5d74b96832332e16d2583e6cd45d150da384a75651827db9617d38c85fefcd37",
+      "anchorTx": "5oaW1Rou924RhEwj5JcynDsejn9sRDNdAddmgjrt2u7jS7BevWnvBm9hgtNYkBzf5Ubc7yTWLXt6JmjBwawZ5HvX",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-42",
+      "timestamp": 1796225700000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.00000215804535829624,
+        "windowStartPriceUsd": 0.0000021845031167736522,
+        "movePct": -1.2111568197938036,
+        "rangePct": 1.2527589927371277,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.25% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "83e16d25c5befb385416e84be187981a48ec8eb3218471e08aea523345df2b6c",
+      "anchorTx": "58fXD3JRrp2qSNCGZa1YxecQ6hAWj5WWNoaUpHPEhLk7QgaweKApM5KgLxRzXTqEMPWd2vByjkitJUsebLCwfw7X",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-43",
+      "timestamp": 1796226000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.70980920751914,
+        "windowStartPriceUsd": 71.9076421161384,
+        "movePct": -0.2751208394508899,
+        "rangePct": 0.8812116253450599,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.71 and has moved -0.28% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "4cafbc08c702d7c5a998cd1759c75ae66a71ace81a7ac4936aaa929384ba2513",
+      "anchorTx": "391Ey3Tj2SDku947n1Xy3pbJ23fLLKtA1TeXBkVZkGscwXEoyATdsQZHrb2pJjdSx5rMtAKuAn5qXdRkmM52SsoY",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-44",
+      "timestamp": 1796226000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.238392054602625,
+        "windowStartPriceUsd": 0.24132686771744105,
+        "movePct": -1.21611536360398,
+        "rangePct": 1.9362074621622625,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238392 and has moved -1.22% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "8c96f039ba3073a7d6921a54749fe4734323e907bb02143e4862c9832c83ba81",
+      "anchorTx": "3KGFQPrT8vCZ5XhEdiLQcFUh3v2mPs7eH26DRbYdUtAtpVUWsyAiqKu6iPUeNXcsnr8GA2LTn1A4gDtTEScxpsCY",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-45",
+      "timestamp": 1796226000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002153016050378491,
+        "windowStartPriceUsd": 0.0000021735351225891124,
+        "movePct": -0.9440414372590864,
+        "rangePct": 0.9491609525083221,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.95% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d58a73235598ef48950b23b2d596e0b4a594808ab9f41b35769e07fa8f6d31ad",
+      "anchorTx": "276WFav1fEkTacheXMoZrJn1DgkCeZXeccK9kka8RqQTAhh8PS2YCxY1G7brikZ9MTSSYYu79BRTEqgWwoBr9Qfb",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-46",
+      "timestamp": 1796226300000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.76296897723492,
+        "windowStartPriceUsd": 71.90468026225224,
+        "movePct": -0.19708214333263177,
+        "rangePct": 0.8813479390117794,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.76 and has moved -0.20% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "3e05a5a73011844f84ce73da4678944eff4b8aa1f479de479f470eb12efdc63b",
+      "anchorTx": "4HhGSxHQzqnsVpPQ4MThJZHPzXXNQPrzq8tgMq8nNQ8QS7tkTQ2VQY68PtT2YWUmHUY5nuZKKhjsug8jeX5967V9",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-47",
+      "timestamp": 1796226300000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23827412377417395,
+        "windowStartPriceUsd": 0.2413432242833996,
+        "movePct": -1.271674611267202,
+        "rangePct": 1.987203540869504,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238274 and has moved -1.27% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "b6051540e429693c4758090fee67123d725e744d11b542153d46786cfa80231b",
+      "anchorTx": "2AhVjJZatzA7Ac4kzf4GtxQmyxU1yFdDgrw32V2J6nKVXAe6PWxntvW9ektDsJFcr2m1cnJkQozGGHSbX6NtnmKr",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-48",
+      "timestamp": 1796226300000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002154445621919149,
+        "windowStartPriceUsd": 0.0000021689890594899244,
+        "movePct": -0.6705168708502087,
+        "rangePct": 0.7398046905789532,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.74% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f77b6aa3fc10caa82b62a937a2a93eac9590f4698432ec64509911dd8245c91c",
+      "anchorTx": "LSZBPYZwoQRm9ZrBSDGtyJzmiP5C1NyBtP2TDTcZ2kaMFggnKCTJdJfE8a2W9LEwgShJUgRSQuh5n2ZjToP12FQ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-49",
+      "timestamp": 1796226600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.93056822724097,
+        "windowStartPriceUsd": 72.03741723796769,
+        "movePct": -0.1483243220308073,
+        "rangePct": 0.8813235438016885,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.93 and has moved -0.15% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "bdfc029eb70523c6b19b46718d6a8e6dca43b9e03098ce36e49e688d995174e9",
+      "anchorTx": "3pvPNR3fP8RpqFB9cG3vgARzSChd6rZGE7as4JxySWSjxsLeS3Rb5S11LfZ5z9J7LtnsSGrbtP1z6hns9LWTy7Xg",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-50",
+      "timestamp": 1796226600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23861842784522888,
+        "windowStartPriceUsd": 0.24175884855177787,
+        "movePct": -1.2989889409886075,
+        "rangePct": 1.9889393122131838,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238618 and has moved -1.30% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "7c040fe873aaacc274da96dd8c3e076bcf982f7f30cb270b7be2468b41f8a1eb",
+      "anchorTx": "2Thp3WXityyrgnSbgAPFrfpEeyAXQaBEPbV2kBMCRokciuBkXFajPCdwhhdvbg2pNM83jeojigHpfmXRad2CyYzw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-51",
+      "timestamp": 1796226600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021564464123429006,
+        "windowStartPriceUsd": 0.0000021573644757003877,
+        "movePct": -0.042554856531095975,
+        "rangePct": 0.48529973679181293,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.49% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "9295e00d97a1d0f456079e1fa31e3db3304a7b3d38a1b5097d3f7b7a1c97500d",
+      "anchorTx": "5caSENnzt8Z6VmMN8uarsCgkcxqGZFnogofxJq1khqB2hM8Mx8gnfX1zE52YtgihVsZmubCrHkv1YVnPtFageBDK",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-52",
+      "timestamp": 1796226900000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.91714543785679,
+        "windowStartPriceUsd": 72.34387272121894,
+        "movePct": -0.5898596070555575,
+        "rangePct": 0.881436891913914,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.92 and has moved -0.59% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "9bc374af3c9da2a8f92029adcb38e9420be143cd59d95f71f26e938af8e124c9",
+      "anchorTx": "41GUKkvcwWP2Rkf14kLs4R4UD439E7dFQMULw74oHQy3Uup3ifwRStiwpKDxJ5NwcCYbxi2qC5q8VG5f2FiW2Ad4",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-53",
+      "timestamp": 1796226900000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23861793454912558,
+        "windowStartPriceUsd": 0.2430468011801277,
+        "movePct": -1.822227904048726,
+        "rangePct": 1.9909439281265267,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238618 and has moved -1.82% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ebfceb866ac5536369a90e79afaac853f4e74d76eb10cb3a296d6292ee4da8a4",
+      "anchorTx": "5c8GfN3zuboWtNGWFTb6WtneCG7sKEpuonv3oi4YPywGbJ44T9YYzd69sfjd8Ltvs7FkC8gQkPTqZWSZEve6Ba3o",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-54",
+      "timestamp": 1796226900000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002158613286304387,
+        "windowStartPriceUsd": 0.000002163485386604429,
+        "movePct": -0.22519682038106242,
+        "rangePct": 0.48525960730661216,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.49% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "a6b963bf865196ee479214b3bd1a089b951fe947197174f7ebd9e7e1e33776b0",
+      "anchorTx": "4GcHRNEmdPFeLybtLvzdN8bCA76QmTwxtDJaKDVpSjnmSaR1KUW4BsnyPVdsPYF6waQxZwpSV6ZPNTndLFzgVaXd",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-55",
+      "timestamp": 1796227200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.17108483517322,
+        "windowStartPriceUsd": 72.19918693379412,
+        "movePct": -0.038923012591090614,
+        "rangePct": 0.6804291501346791,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.17 and has moved -0.04% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ec8720d8a04f93cab9ab88550a1a75636a9389e3b2e887998e7ff8f0c68ab2e9",
+      "anchorTx": "5ezBimFV8x1LKuf5253Rd7onU2dC3vNA6Ffdx4rdqRaPjgHUNDYoNwJQJHj1wcT88cSS9yEC3RxTmcxPQYCWv2S1",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-56",
+      "timestamp": 1796227200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23940052288313401,
+        "windowStartPriceUsd": 0.24249776530162226,
+        "movePct": -1.2772251383990483,
+        "rangePct": 1.7639750667732526,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239401 and has moved -1.28% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5bd0e0bc315f859eeece6ad43af5275b3021542c44d7ec7b5b175421f25e22f2",
+      "anchorTx": "644Z4wJmvQep1H5uPWm4pnUxqW6aWJgVMqeU91eWV7hcZF9vPrNFsch8dJzLZt8iVESth5CnP39yT63JxB1b4K9R",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-57",
+      "timestamp": 1796227200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021620367378270883,
+        "windowStartPriceUsd": 0.0000021582462164488587,
+        "movePct": 0.17562970106656284,
+        "rangePct": 0.4181540341342765,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.42% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "db1ffaafc69277c8a2aa15c3014220adee3e2b01f96821372594827f81962a2b",
+      "anchorTx": "2uhhpqa2kMyx8tK8LChpAcrFwNmTGceQ7p7ENL6dM8bEVx2ViwLjE66hfn9gyxh2EMrPJ8XsMwzUUKus5fwkbyDw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-58",
+      "timestamp": 1796227500000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.07098015007585,
+        "windowStartPriceUsd": 72.09010592070365,
+        "movePct": -0.02653036832659506,
+        "rangePct": 0.6414440423484463,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.07 and has moved -0.03% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f9ced6f1035ef28fc6f713155a9637d5ee52b9110acb36368f49741a08d580b4",
+      "anchorTx": "24hCZuVdabQuWSiRBKSEj3wQsejkDKW9KdzoUNnCZjih4EiYBc1nxF69ZcjdcWtcYK8RcwLUR59EmRXbcj1Wi93u",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-59",
+      "timestamp": 1796227500000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23943772533667668,
+        "windowStartPriceUsd": 0.24165305302069537,
+        "movePct": -0.9167389595648806,
+        "rangePct": 1.4125754214969433,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239438 and has moved -0.92% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f4ec1da56c67a9032ac5a94889eadde86c76513e3ee170d1f62059b5543a176c",
+      "anchorTx": "36n58qHvwLQTxWL6Nbbi7RHvZRVkuffDq7rCv2oUemytrvhkekK4tRwqRfNxXCsAsyGTekYmpNS3cEsrf3fhtWUP",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-60",
+      "timestamp": 1796227500000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021616122985527704,
+        "windowStartPriceUsd": 0.00000215804535829624,
+        "movePct": 0.1652856944279685,
+        "rangePct": 0.418060845528339,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.42% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "713aaf7af756259cf0fc646fda1af1421841d13998dd48eb6a551c6a04a0994d",
+      "anchorTx": "2CHuxU76y1cFgugVththg7dKb8mh1oq6xatTL3QUCsGyCVZnWyqyDKWM3jqLMb76s9eYyf6S3tq9doCmx8HFCYpj",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-61",
+      "timestamp": 1796227800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.24486902319697,
+        "windowStartPriceUsd": 71.97162770692374,
+        "movePct": 0.37965143345916363,
+        "rangePct": 0.7439242444736063,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.24 and has moved +0.38% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "17b22e5d6178a55298b30c1136f8f94e5e6264f4f18d242ff08c94ebaba5df32",
+      "anchorTx": "4WGjP3ymQSWmBd1SQ7KQ6Hz294ArJ2bfcfybGmLU9MeD8ucd1FyCE5soNn2xK3KDDAdUYUA1x46XUy8FKfwqkuN6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-62",
+      "timestamp": 1796227800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2399194031538805,
+        "windowStartPriceUsd": 0.24053342931823515,
+        "movePct": -0.2552768511616229,
+        "rangePct": 0.9450389432980506,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239919 and has moved -0.26% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "be2e7866706fb75f680747287286a0e860bf95eb4e9dcf21230b830007e690b6",
+      "anchorTx": "5T1zj1Gee2ysdxFNYo8YUy4pg7ntUTeXzDgfp4hDCvdTxnL3jQvMNHBYqSqxGAgen5B687PduYrxZTuJgjj6BkDW",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-63",
+      "timestamp": 1796227800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021612749351332863,
+        "windowStartPriceUsd": 0.000002153016050378491,
+        "movePct": 0.3835960606677008,
+        "rangePct": 0.4179714750495724,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.42% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "245fe0ace8db0492131a492ae46a91d1b992ea803b3a9ef976645dad89d4fa93",
+      "anchorTx": "4DMqUcbf2vW9eNkfV1ASDPrqHy2WGxMZ9vL4uKWMKzWA4jwynDn5BLbezMyi1XTs5PUhMn3URZVVigMXquJY3cnA",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-64",
+      "timestamp": 1796228100000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.19526507662694,
+        "windowStartPriceUsd": 71.84944851106609,
+        "movePct": 0.4813071954304432,
+        "rangePct": 0.7437463541806989,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.20 and has moved +0.48% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "a5992147e295738d8f55816f2fa580c1dfb13bc1db5b8bb9e8c9f7177498706f",
+      "anchorTx": "2yGNEvcGJztjAYNTYxSCrrgP2FSSikjRp5xc1m2rzo1sCYXFPjUpxRfnqsVBawehCuDzYEHuPpG4M8Ezt4zneCER",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-65",
+      "timestamp": 1796228100000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2397973133215885,
+        "windowStartPriceUsd": 0.2395537643028567,
+        "movePct": 0.10166779029357927,
+        "rangePct": 0.6883626025355694,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239797 and has moved +0.10% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "82a416cfcd28ee6826122f23477b16ba889d0c02698d3fd76a7e02fe23ea8236",
+      "anchorTx": "5USZZTctntQKLLBTzcGboCKZPzMVfVyhpZa4nYB3ZyP1giqVtcavGFDZdubpQ1iDrcY3rS17wADpNQtApxGgoowP",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-66",
+      "timestamp": 1796228100000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021716234554414238,
+        "windowStartPriceUsd": 0.000002154445621919149,
+        "movePct": 0.7973203569172841,
+        "rangePct": 0.7949518401331023,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.79% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "8b22c5294c312f2c22280efe2c5d11867cc53dc58c7b6491e67fd1cbad633296",
+      "anchorTx": "3Eqn2kiuX7p97upgWxEoJGQtBY1uj58hxm2CCZaK5ijKMCCKabzzYMxGDxCDeeywGnapD1rsMaGH4zo5WJdYfXWS",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-67",
+      "timestamp": 1796228400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.10079978745115,
+        "windowStartPriceUsd": 71.82631371675886,
+        "movePct": 0.38215252389911564,
+        "rangePct": 0.7435465206311513,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.10 and has moved +0.38% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "99ce444e35e71d14899be4666b45470c25788c8f69531004191737d788384fa5",
+      "anchorTx": "26EGnHjJu363HKdmNbVjEtjtK11Jh7iBx5vWapJgU6ixQjmG8bSEc4z9aeNHKvUM4NN5LthwnigzVzdv2sG3wCM6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-68",
+      "timestamp": 1796228400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2390079322425846,
+        "windowStartPriceUsd": 0.238810386337644,
+        "movePct": 0.08272081795524848,
+        "rangePct": 0.6884835472429817,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239008 and has moved +0.08% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f4cd248e248b24f90744e1556f7c8fd60520aeb26338eafbac1aa1c62ee2739a",
+      "anchorTx": "4TzyxQNY7ByJ8m2js6bHbXvXzXTqTFFCLx6ohQ9VpwYcBg6qfG2xUY4u8unkzeeAr7ikDp7tppcNPbMwmynFhigm",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-69",
+      "timestamp": 1796228400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021647926667957496,
+        "windowStartPriceUsd": 0.0000021564464123429006,
+        "movePct": 0.387037415123206,
+        "rangePct": 0.7018795958535796,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.70% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d790836a4cd21274d97f4e7850841f9f3e175c61c580aa417a27783f2f05668d",
+      "anchorTx": "2YQBbnrz7q6y7cUqrxybsM6CK2Dh7SEkUB61EmpJ7Xf2b45Ao6kRvprfcocu3asnHQZsEFscLQLyJcnknojjAest",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-70",
+      "timestamp": 1796228700000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.94335709439044,
+        "windowStartPriceUsd": 71.9146236833401,
+        "movePct": 0.03995489314782563,
+        "rangePct": 0.7434535034624072,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.94 and has moved +0.04% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ff65eab6e6055f0d8df2b18c0afcfe9b852f11a95297831ab3e5349aea8427a1",
+      "anchorTx": "viVqcFQh2whGTe3VeKAKyX2tFdZLubYf3FhUigYmGkUFPXJ41ERgDGKHzD2CJN3VPwJsb89aP3v6D71xBGi432Y",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-71",
+      "timestamp": 1796228700000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23837213652456393,
+        "windowStartPriceUsd": 0.23909989632703305,
+        "movePct": -0.3043747879646536,
+        "rangePct": 0.6885806847906504,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238372 and has moved -0.30% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "c3292e7c1c874aeb9f98321479e8cbeb201b82f468079f9cbbcf31de2f5cc881",
+      "anchorTx": "5wnEtj2kfxw8rjAUHpJfbQys36aKxbypN34ziwCFP26UQjewjTWNQJdvXSKBp3f64BTq6cG84hDcyWrayxN6yaZo",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-72",
+      "timestamp": 1796228700000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002159488463422853,
+        "windowStartPriceUsd": 0.000002158613286304387,
+        "movePct": 0.04054348798919292,
+        "rangePct": 0.6015491515527289,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.60% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d5bb654f689d2a2e85c653a7f7370decd7438c3145ff1e52500a9aff8ddc9255",
+      "anchorTx": "26jURqNWqQt7ZkoctUR1FHph9hD7eNNj5SSP9Zq5RYoMeJ1DoN3eNNY6n1dTLW68a6BHtdt984ZvPfHekifvE5Ro",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-73",
+      "timestamp": 1796229000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.0350654080811,
+        "windowStartPriceUsd": 71.8039386523271,
+        "movePct": 0.32188590221088104,
+        "rangePct": 0.7433578098390556,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.04 and has moved +0.32% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "da3aff7c1cb6dd3bbf60f1e640b22b941a1858ea9ef2a5538b28334ad12bd0cd",
+      "anchorTx": "46aimhMZ8nUiQYoTkbCEuJyPPD4tNQeYVYJs89iAk5cMwLdDxGGfu4XCPedisYN1YvAwohRP2xcH1nzP3PZUVECY",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-74",
+      "timestamp": 1796229000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23882238873847156,
+        "windowStartPriceUsd": 0.23855528261190015,
+        "movePct": 0.11196822960569594,
+        "rangePct": 0.6886422081910218,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238822 and has moved +0.11% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "36edf868a6af8fe7d1d6ffd28d6b9b80336932235b5c11b0211e75586766546e",
+      "anchorTx": "58fmK7gfnpcTcaNSQhjUDwQ3o5aUMRPAEzUHpxN3YUwucdGAKj9woY33noY8Yjz8vfd4yapBStp2srmnh9YhJag6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-75",
+      "timestamp": 1796229000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021607657202102957,
+        "windowStartPriceUsd": 0.0000021620367378270883,
+        "movePct": -0.05878797499389221,
+        "rangePct": 0.5610039641392064,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.56% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "2322d652f41920191426e24334d5b2a074b04c6f07378c1285794332dd0233b1",
+      "anchorTx": "PCA4sDamA4bhYXYDyDzCvVTaUBGivABa1JSR23HXsnGjdmL1zpdUq6Z7oyfzLsf5Yk4kL7g3LqFHGAjkCFSUYNV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-76",
+      "timestamp": 1796229300000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.02382995729377,
+        "windowStartPriceUsd": 71.83817116332234,
+        "movePct": 0.25844031239233056,
+        "rangePct": 0.7431831648455286,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.02 and has moved +0.26% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "6c4f21e88b2861cd6d2f995754712883b902ede1c0f74d7c26011c48fe4ad315",
+      "anchorTx": "yaHHSfUw22zxtnBtzbJz6jrh3iFxmUsa8YEtKoo4LZ8oxhLGrEnVAhbscwyEuhThyHxvE5i3KK96nvQLcKtAFux",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-77",
+      "timestamp": 1796229300000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23867173940228775,
+        "windowStartPriceUsd": 0.2386983452153041,
+        "movePct": -0.011146207566849933,
+        "rangePct": 0.6886163883953139,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238672 and has moved -0.01% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f91d5e7efbf16d90ca4dbdb3ae0e004e28e4edd86397dfa5818522aa75f25ed0",
+      "anchorTx": "4gPJt2LoZEhC6twC92brmrbwNLGzkLMBzqb41j6CHbRAerC8eEAw24ZZL5vV2qR2i9TYfeJEVcwEVAbFrLsaU2YK",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-78",
+      "timestamp": 1796229300000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021596563532122866,
+        "windowStartPriceUsd": 0.0000021616122985527704,
+        "movePct": -0.09048548353436854,
+        "rangePct": 0.5610921724976152,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.56% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "66172bf5e4eb0d345b4ea45e152298da8a836c07c723dba599cbdbaf87b0fa1a",
+      "anchorTx": "4Xwf6LE1nt53KGFNiVEFUJwxyntKd9kHVaZtvHC42321tiHEXqP7w4qaQ1tYwBHVhTrEZsyppc3MSLC2BapqCfwQ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-79",
+      "timestamp": 1796229600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.96480164953995,
+        "windowStartPriceUsd": 71.70980920751914,
+        "movePct": 0.3555893466162923,
+        "rangePct": 0.7430826279297666,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $71.96 and has moved +0.36% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "ed8be45fa57d5b0b31d950d1a7be5e598aa4334d062affc31273073da01cba0f",
+      "anchorTx": "4sfDq8WsjmavSiB4z8oZLrWx1oLudYRLrG6bDLnYvskPE1DvfopLASzY1qoXkzXsTQw26YdaiiGeQyks41oa46RV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-80",
+      "timestamp": 1796229600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23883217898795187,
+        "windowStartPriceUsd": 0.238392054602625,
+        "movePct": 0.18462208652906228,
+        "rangePct": 0.688586718315857,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238832 and has moved +0.18% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d42fba2a8442c0dcf5ca4f5e0f750cdea79a0c24b62a3be01798ac798cc39ebf",
+      "anchorTx": "4qec13AnmMGSgUrR1bqDynuqNNWB3eeE82xkC7NpcxCN5aTGiDGJhnGDZ7ZyK4jghuo9wAJGQmpkte1zx17YMQx4",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-81",
+      "timestamp": 1796229600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002161456279688361,
+        "windowStartPriceUsd": 0.0000021612749351332863,
+        "movePct": 0.008390628703774142,
+        "rangePct": 0.5610979549554346,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.56% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "afb541ea70262c7cf733b1d347479104f5b9ebea9b9024e4b11138caa76c9b99",
+      "anchorTx": "5tbG2admq2z5gtj94VLnUVYKGo8jxivR81vDscRGPdAk1dqoKH98N2BWbu49zx8YiCwnvi2WN9QoHS914sowKY4L",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-82",
+      "timestamp": 1796229900000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.2033532075286,
+        "windowStartPriceUsd": 71.76296897723492,
+        "movePct": 0.6136650093634993,
+        "rangePct": 0.6689024992749293,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.20 and has moved +0.61% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5af68e3d2510cea975ca844b05a72263cd62b7476032013d5d8a739ffd7b070e",
+      "anchorTx": "YTjvfMoywQN4CxNv87m3rxsyTL5ff6zfDdP49dEr9aLruwezzNeXZdZUGHbHfYrjDhSTBfkfnwpEHUR3A7GeSSd",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-83",
+      "timestamp": 1796229900000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23972004709248648,
+        "windowStartPriceUsd": 0.23827412377417395,
+        "movePct": 0.6068318688616458,
+        "rangePct": 0.688292449488242,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239720 and has moved +0.61% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "cdfb252ec2ca32e75c36c127986135315610d3bc99a728d8091f78c15049d6fd",
+      "anchorTx": "36hD41Txy7h585e8hc3GvtqdTGPDDFjwrQLtHCGZei8CJzpdHKHCYxMxULugBHggpCA7rwjtRwHf2W1VTEypQWrC",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-84",
+      "timestamp": 1796229900000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021669001433909194,
+        "windowStartPriceUsd": 0.0000021716234554414238,
+        "movePct": -0.21750142911144046,
+        "rangePct": 0.5608895456521542,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.56% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "2ae55c75e2c247ffc3c604ce6908a1728bd93dadb71c355c2baebe7caeaa07f8",
+      "anchorTx": "2DfKAu4vzXqe2jANhyiWTrER9ooc8B3Yexaz78ufQ6dZ54pUe99zod8mXF5H7DoMsH6bpPbTW9Q8mpUvqYbdiZpv",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-85",
+      "timestamp": 1796230200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.49938437764526,
+        "windowStartPriceUsd": 71.93056822724097,
+        "movePct": 0.7907850089648959,
+        "rangePct": 0.8075431713814342,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.50 and has moved +0.79% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "0bf826301261adb3ba4b417ced4638f3c4a366f0560ea02bbc675dd6b79d45a6",
+      "anchorTx": "4RgSCoiuwM3NdCykeXDGygpvTwiqNjSXv1hQVSwzpAVGtSCnGWqtbuPCKLjUTQCNU79dJ4avJVqjzuynzy6QnuMJ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-86",
+      "timestamp": 1796230200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.24067064534364158,
+        "windowStartPriceUsd": 0.23861842784522888,
+        "movePct": 0.860041496771486,
+        "rangePct": 0.9608259477092365,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.240671 and has moved +0.86% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "82889f5d9b3863dc55765bf8c697b2a97f698d026ab09bb7fd465bd6bb73190f",
+      "anchorTx": "33JCzMMQfsiZtMZLHQVWsMHJRAX2kUHWtvPpaidYdt38FUFzsLKyZcQ2hPAd4kSu6JqCStNh6Zq1zAdY4KoTqnX8",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-87",
+      "timestamp": 1796230200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021743648349920785,
+        "windowStartPriceUsd": 0.0000021647926667957496,
+        "movePct": 0.44217482547634496,
+        "rangePct": 0.6874739745215148,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.69% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "5d5971eb29e764ff99bd0a271d1b927c73dd113c19c318f44a19b198d1847518",
+      "anchorTx": "PMayYfGjGXQsVQfRUmWVNAg5m1t38ecHsCuFb2Fne7oUXQHKaGV4NVNaXZwv3SrbQYs3q2ZZ8mjDEuqpjF8M8tf",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-88",
+      "timestamp": 1796230500000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.4740423159759,
+        "windowStartPriceUsd": 71.91714543785679,
+        "movePct": 0.7743589859254302,
+        "rangePct": 0.8070752057076911,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.47 and has moved +0.77% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f8d721dd43c64db3019d31ab58209c586743cba94cd6c359def027ad2a63dd7f",
+      "anchorTx": "4pQHm6j42V5QE5qUB67aQZnc213tbHqjo4Vqok1af9kofyWCTtaQF3wFzXKeb3fjCbG41kp9QJ692DP7uSr2bQei",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-89",
+      "timestamp": 1796230500000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2403525365626722,
+        "windowStartPriceUsd": 0.23861793454912558,
+        "movePct": 0.7269369826807792,
+        "rangePct": 0.9602904789466691,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.240353 and has moved +0.73% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "6bb2b6edf82000d3cdaf711b12d59d1d7c9246a64ac8da383f0aafbeabc03957",
+      "anchorTx": "2djVLGvdzJyGoYtdXPyUQu3og5tuML9Fuf9tXebQvwYc6sLLem5fx1L8QkUyxGMeeiYoup8SEqZEAwS2qHQDGHZL",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-90",
+      "timestamp": 1796230500000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021818154086464983,
+        "windowStartPriceUsd": 0.000002159488463422853,
+        "movePct": 1.0338997221710844,
+        "rangePct": 1.030625214803704,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.03% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "4666cb0d13f29858821e8edf272690a1bdb5db918232635e325699ddd5e57d71",
+      "anchorTx": "3zhYsedhKkrdQDgZqc9CCEWScm54msCNR2EXdpKZaDSV3YWagYTwVhXnoszcGD6vdebh4hwpiNo54w5wj1RPimA1",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-91",
+      "timestamp": 1796230800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.42456676419174,
+        "windowStartPriceUsd": 72.17108483517322,
+        "movePct": 0.35122366470925354,
+        "rangePct": 0.7703249214559281,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.42 and has moved +0.35% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "4a4f15f933082f4c8f049f45b96631907b0ad7274c03c6bca2285cc90f98ebb1",
+      "anchorTx": "5a6uC2oXnhX16R2FFYpGvtL6YtEVN8SP7hGVK7LHUun9s5hkTrNrnMjCRVXxGn6TbouaWMFoXh8wH3mTmvUXjJAJ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-92",
+      "timestamp": 1796230800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23936534443711044,
+        "windowStartPriceUsd": 0.23940052288313401,
+        "movePct": -0.014694389803295772,
+        "rangePct": 0.9600598731320878,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239365 and has moved -0.01% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "7f45c80622d170c6d44aae72eb8d4dbce30b15cf508c9949a34a4ea6a0372199",
+      "anchorTx": "4zxU6qTVXfjMRvN8AGn7w8bLECamWxEmkQHW3fzwSoy7imwWZSkNaCDd9TAcFRPvmTeufSeQLy7K3dNQ5UXgL53Q",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-93",
+      "timestamp": 1796230800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021735775097208524,
+        "windowStartPriceUsd": 0.0000021607657202102957,
+        "movePct": 0.5929282101582872,
+        "rangePct": 1.0219258661446995,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.02% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "9e18848d7679c244a23513d662960d93b4b10ed2a6409d0fed41e975bd9fd347",
+      "anchorTx": "3LqNWG1KaThxPcm8BZy4xU7o8A6LVektMYW1vfqbVfpsa7XHgTKqFRF2NfDfa64623YLsr54LrkEqfPvaBjgywXv",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-94",
+      "timestamp": 1796231100000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.25426739447947,
+        "windowStartPriceUsd": 72.07098015007585,
+        "movePct": 0.25431490458704775,
+        "rangePct": 0.7702566400864227,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.25 and has moved +0.25% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "93d0a7cad3f80f0cbad52768e76c4b456b4bd9896547b179d0ff2ecda6551de9",
+      "anchorTx": "ZPd5vcNBTs4eMtzPC28i3gzyxdphBtPZcwV1WacUSWCHxdpyfSP16SqZWhz4zcW9sCsNRWCTCsmodMzDWi9mtaY",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-95",
+      "timestamp": 1796231100000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23909134207883775,
+        "windowStartPriceUsd": 0.23943772533667668,
+        "movePct": -0.14466528085825583,
+        "rangePct": 0.9601552543309761,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239091 and has moved -0.14% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "209d132d371848ab9d17e48328ba2961065c4cbe532b1c6829676b221172fc2d",
+      "anchorTx": "5yU7H4EwrfY1FC1aCnoUKzgL21Q2dHC65y8cqTU79ojA93kesdvPJUAXHwQ7v28ukpFvUjAeRqPy19magiWkXm3g",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-96",
+      "timestamp": 1796231100000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021692703166927866,
+        "windowStartPriceUsd": 0.0000021596563532122866,
+        "movePct": 0.44516172520688907,
+        "rangePct": 1.0213535975102424,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +1.02% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "1421e72f884322d3a63fa7709a19cefdcd605f8b84e3acc724ec15a9f1b26182",
+      "anchorTx": "4ZUUScg1uhtKtGtZNQQ2icXWqfVkhDfrmD5HaZj9NRYRHSzeApEeGDybSLHF1s938cKYUNoXB8C8ShTmD5cqsJ9c",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-97",
+      "timestamp": 1796231400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.1568780954761,
+        "windowStartPriceUsd": 72.24486902319697,
+        "movePct": -0.12179540071228306,
+        "rangePct": 0.7701861424636075,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.16 and has moved -0.12% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "f54fc1a235a1b28c83c12ca98531a65d4abf5b3065a9fe7b6833067686a314d0",
+      "anchorTx": "5Q1esLQDArgNGE2wm42wBjxz7kfDf2aoAjbqTT1sLnZGwRHehFrP3JDAvA6mo5iGB5vNEiFPQaxRgkM57fVozPUC",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-98",
+      "timestamp": 1796231400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2393112819783095,
+        "windowStartPriceUsd": 0.2399194031538805,
+        "movePct": -0.25346894314377405,
+        "rangePct": 0.960194267126107,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.239311 and has moved -0.25% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "3b6f85166208d59328d15e552b3b7017c8ea9fd5cdbee149888f152f500ff6ca",
+      "anchorTx": "3LToyiQtAS4e3Ry2cJMTEDe6uWNfzwJJYms85ankPiBYCWLrh998PtrqL8Cfr6dDHEtHwdzoguNEDUwHNc1d3cw9",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-99",
+      "timestamp": 1796231400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021737557027287506,
+        "windowStartPriceUsd": 0.000002161456279688361,
+        "movePct": 0.5690340885434343,
+        "rangePct": 0.9375211390114775,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.94% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "3f09bf6dcf01b4ee39c5224b90e0ca924f02f5c79fa642863cc74ed970809088",
+      "anchorTx": "4HziL8aehMHAW8cer2aJG5rtqU8cyqF4JasLjTFuxKznQwghUUi6Xq6wMWb5BXCknZnZjwCwDU8Y6k9ud35xQsku",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-100",
+      "timestamp": 1796231700000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.05636496804357,
+        "windowStartPriceUsd": 72.19526507662694,
+        "movePct": -0.19239503925353663,
+        "rangePct": 0.770340867246281,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.06 and has moved -0.19% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "382cc297991b85b88e51513fae4d589f8b931cb04272b5970b6233a1cb99ed15",
+      "anchorTx": "2RBtgoE5p2QwP7YRZ1qRJLKhozq5J8UUTkSURmvs18Wo7hjsqW6mS45PgeKZT2mgBq54rZbVZmcG4y4CqovMeGdV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-101",
+      "timestamp": 1796231700000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23899541087245765,
+        "windowStartPriceUsd": 0.2397973133215885,
+        "movePct": -0.33440843770230977,
+        "rangePct": 0.9604794516824487,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238995 and has moved -0.33% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "6a5e8c9cc79c8c0212c76583f46cb3cfdb12ed5c00e2d053e8a9066ec30580e1",
+      "anchorTx": "2NvWiHLn8JMUnoVEzkNF1VBCRRgrb6bHn6ya7Vfb2oRzTPJFURZEVDUb8s3G8G5zGVSSXKikbcaC1TAfvtbWLgdV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-102",
+      "timestamp": 1796231700000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021686746118330747,
+        "windowStartPriceUsd": 0.0000021669001433909194,
+        "movePct": 0.08188971917175952,
+        "rangePct": 0.6865097018642452,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.69% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "c77fd67119329337853c72ae9b72973abea046abbd4b827fc9345c32fb84afff",
+      "anchorTx": "19XoiMSpEjo3qJ24bFo9J4hGb7bqJDE8VY2vVzS1tYVxWswruyypaDKrtrTnTBEtuYjwEpQWVjtGb4NP6GSHuJn",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-103",
+      "timestamp": 1796232000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.15098290985564,
+        "windowStartPriceUsd": 72.10079978745115,
+        "movePct": 0.06960133944758931,
+        "rangePct": 0.7703772232200136,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.15 and has moved +0.07% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "dff734a9de0a63a8d360a8677b0e10a0c421960a251c8628f0b07f524d8c9683",
+      "anchorTx": "ZhePPFgBmwdt2WekVCW7cY3wG4r15ATBVh3Hk3uAANQz79Extg7Uy22FbpgbeYx1BcUrLMJGYnuSBEZExrg6hs1",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-104",
+      "timestamp": 1796232000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23888257240763333,
+        "windowStartPriceUsd": 0.2390079322425846,
+        "movePct": -0.05245007300595804,
+        "rangePct": 0.9607619477779735,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238883 and has moved -0.05% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "d4ac461adf661cdeb0bc2019c6b098c77eb47f255285eeba5889ffc4511ca2b9",
+      "anchorTx": "4tRkwdqufAnsT26nQXL53SeFi41qAxmHZVzPmBBbgip8cPXwzSwYY7DybY12TwLY7iZt91h9139JoEFhEFA1fEf3",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-105",
+      "timestamp": 1796232000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002172588191837598,
+        "windowStartPriceUsd": 0.0000021743648349920785,
+        "movePct": -0.08170860408928865,
+        "rangePct": 0.6046095444215418,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.60% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "cf01ad2414a9ae116812a01214e539d4ad126699b1062548cac244e73acee31b",
+      "anchorTx": "FRWqReoyGJcU2Rdvu3ehAh7tssYXx65pZPhwpYMvPyabDazUcSnVSDkqWLXpUsFhLCEMP6Mw1VTn1UpevKszNcV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-106",
+      "timestamp": 1796232300000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.08794156348428,
+        "windowStartPriceUsd": 71.94335709439044,
+        "movePct": 0.20096986703601638,
+        "rangePct": 0.7703877805561993,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — SOL is at $72.09 and has moved +0.20% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "c8be984b17a49b8ea2a7cca157fa148b35cc76ffeb18f272cc352219f96d1a11",
+      "anchorTx": "5274q6g5E43XMwGLRf2X7a3Lw2gVhks9PGkTGSXwjuMBPYhYsqE1hx2zeWBAVsXTgh6xsatWew8GqgLnYnbnqET3",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-107",
+      "timestamp": 1796232300000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23804394913170987,
+        "windowStartPriceUsd": 0.23837213652456393,
+        "movePct": -0.13767858846213896,
+        "rangePct": 1.0982825894381119,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — JUP is at $0.238044 and has moved -0.14% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "0031ee936553e0f2f76841bc47335f9a85922449d520a9e28db4c0cee7b1e4a5",
+      "anchorTx": "4t3sZbfXxbngRGENt8f9VgrT9S9Cs4MFa1z1UQVhztLXM7KCUXMCi8shSXS4WsHjvc5LSs9bswVQ75GR4ATk26eN",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "live-dec-108",
+      "timestamp": 1796232300000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002171982665226369,
+        "windowStartPriceUsd": 0.0000021818154086464983,
+        "movePct": -0.4506679795716162,
+        "rangePct": 0.604704227195121,
+        "source": "coingecko-live"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "LIVE CoinGecko data (fetched 2026-12-02T17:29:00.763Z UTC) — BONK is at $0.000002 and has swung across a +0.60% range in the last 30 minutes. Rule \"bonk-vol-8pct-30m\" needs 8% before it acts, so it did not fire. Nothing was done.",
+      "live": {
+        "kind": "live-snapshot",
+        "fetchedAtUtc": "2026-12-02T17:29:00.763Z",
+        "windowStartUtc": "2026-12-02T14:28:58.000Z",
+        "windowEndUtc": "2026-12-02T17:28:58.000Z",
+        "dataSource": "CoinGecko Pro API via the custom.coingecko connector helper, GET /coins/{id}/market_chart/range (5-minute granularity) — the agent never holds the API key"
+      },
+      "hash": "a11c090614c66f4bedf6d12c54c66c0ad8d350380f8e43862354e640b5bb4cc4",
+      "anchorTx": "4rCqc1WAwppqv7QMaoGr9ALC8x7rW4ckjCGgHKX56QbzfQwtb33JqusqSKRqzyrp2z5AUa1RHLV5ufbN4Db4dHvz",
+      "anchorStatus": "anchored"
+    }
+  ]
+}

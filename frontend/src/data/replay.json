@@ -1,0 +1,2154 @@
+{
+  "generatedAt": "2026-12-02T16:26:21.467Z",
+  "network": "devnet",
+  "kind": "historical-replay",
+  "window": {
+    "startUtc": "2026-11-20T07:00:00.000Z",
+    "endUtc": "2026-11-21T07:00:00.000Z",
+    "label": "Fri 20 Nov 2026, 07:00 UTC → Sat 21 Nov 2026, 07:00 UTC — the SOL crash day: $72.82 open, $65.35 low, three hours crossing 3%"
+  },
+  "dataSource": {
+    "provider": "CoinGecko public API (no key)",
+    "endpoints": [
+      "https://api.coingecko.com/api/v3/coins/solana/market_chart/range?vs_currency=usd&from=1795158000&to=1795244400",
+      "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart/range?vs_currency=usd&from=1795158000&to=1795244400",
+      "https://api.coingecko.com/api/v3/coins/bonk/market_chart/range?vs_currency=usd&from=1795158000&to=1795244400"
+    ],
+    "granularity": "hourly (the granularity the public API serves for historical ranges)",
+    "fetchedAt": "2026-12-02T16:23:40.888Z",
+    "cachedRaw": "Raw API responses cached verbatim in agent/replay-data/ for reproducibility",
+    "attribution": "Replay — historical data by CoinGecko API"
+  },
+  "assets": [
+    {
+      "assetId": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "points": 25,
+      "openUsd": 72.82160368937524,
+      "highUsd": 72.82160368937524,
+      "lowUsd": 65.35385392531192,
+      "closeUsd": 68.16037536332165,
+      "openText": "$72.82",
+      "highText": "$72.82",
+      "lowText": "$65.35",
+      "closeText": "$68.16",
+      "netPct": -6.400886673598027,
+      "netText": "-6.40%",
+      "maxStepPct": 4.294347264075796,
+      "maxStepText": "4.29%"
+    },
+    {
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "points": 25,
+      "openUsd": 0.22992415264712104,
+      "highUsd": 0.23347692580356705,
+      "lowUsd": 0.2109731143512776,
+      "closeUsd": 0.2160309464055569,
+      "openText": "$0.22992415",
+      "highText": "$0.23347693",
+      "lowText": "$0.21097311",
+      "closeText": "$0.21603095",
+      "netPct": -6.042517100361753,
+      "netText": "-6.04%",
+      "maxStepPct": 4.2270662519095685,
+      "maxStepText": "4.23%"
+    },
+    {
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "points": 25,
+      "openUsd": 0.0000022503728203510326,
+      "highUsd": 0.0000022503728203510326,
+      "lowUsd": 0.0000019758182858341626,
+      "closeUsd": 0.0000020361359088978563,
+      "openText": "$0.00000225",
+      "highText": "$0.00000225",
+      "lowText": "$0.00000198",
+      "closeText": "$0.00000204",
+      "netPct": -9.520063054252399,
+      "netText": "-9.52%",
+      "maxStepPct": 3.308762655046399,
+      "maxStepText": "3.31%"
+    }
+  ],
+  "notes": [
+    "Granularity: CoinGecko's public API serves historical ranges at hourly granularity, so this replay evaluates one price per hour per asset — the real granularity of the source data, not a sampling choice.",
+    "BONK's rule measures a 30-minute window. At hourly granularity each 30-minute window holds a single price, so the engine honestly reports insufficient history for every BONK evaluation instead of inventing one — even though BONK fell -9.52% across the day.",
+    "JUP's sharpest single hour in the window was 4.23% — real pain, but short of its 5% rule threshold, so the JUP rule honestly never fired."
+  ],
+  "rules": [
+    {
+      "id": "sol-move-3pct-60m",
+      "assetId": "solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 3,
+      "actionUsd": 25,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "jup-move-5pct-60m",
+      "assetId": "jupiter-exchange-solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 5,
+      "actionUsd": 75,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "bonk-vol-8pct-30m",
+      "assetId": "bonk",
+      "type": "volatility_spike",
+      "windowMinutes": 30,
+      "thresholdPct": 8,
+      "actionUsd": 10,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    }
+  ],
+  "decisions": [
+    {
+      "id": "rep-dec-1",
+      "timestamp": 1795158000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.82160368937524,
+        "windowStartPriceUsd": 72.82160368937524,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $72.82. This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"sol-move-3pct-60m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "2ee873d27ba1b6a4b03396d6a8854fc59c566255a241982151fb66904378c734",
+      "anchorTx": "5FEyhQiwZEgME42LqYUHrhPpWn4UNCiNmRyoiG2ixrr9iXwARgSmZSq91NkMSYHhNBMqtQqzcNVVi478UHghNcx6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-2",
+      "timestamp": 1795158000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22992415264712104,
+        "windowStartPriceUsd": 0.22992415264712104,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.229924. This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"jup-move-5pct-60m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "3de9178e6304515f035927a4208331eb23792cb040589889e6b442a87df3edb9",
+      "anchorTx": "vjRcZzSTfcyaKMCjd9n9uFqxHRPw3PgMvxXFxqd4HYMh3UJ3YVPxnomw4gtTUduDoxdMtSr8cMHDTfXVSjbt36C",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-3",
+      "timestamp": 1795158000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000022503728203510326,
+        "windowStartPriceUsd": 0.0000022503728203510326,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "14cddfc0930d7372110d2961919f4d02df81bf07cc43d4b288de243908ec131d",
+      "anchorTx": "5oTDCSG1XPSNEukp3FN4FSpb5LuwzvfuKVhm1VGq2KCGYTUZ2bo8jPy6u4KETkjv3nLTxWtVxgk9VjXbGbAg8aAt",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-4",
+      "timestamp": 1795161600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.60131524572625,
+        "windowStartPriceUsd": 72.82160368937524,
+        "movePct": -0.3025042466637175,
+        "rangePct": 0.30296248385344476,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $72.60 and has moved -0.30% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0b05381811a7fb81d963da5accc8e6fc59ca14eb344c2e78bea51cf3769dfadf",
+      "anchorTx": "2BntiqBbvqK1kgGAQtGqHMU9w9Q8zwJ6NRkUfmahg928sYPkaJ1qtPtBo5ANyvQWkaf54V3egJxULew5ieG1LBj6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-5",
+      "timestamp": 1795161600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22701862388373126,
+        "windowStartPriceUsd": 0.22992415264712104,
+        "movePct": -1.2636901038618082,
+        "rangePct": 1.2717254381166951,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.227019 and has moved -1.26% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "349fc0cdcd7e7fbc108e8b38789e7c68b4dbf88d73fe60fd61474466d7d035f5",
+      "anchorTx": "3MJpzo3wVyQBMBw7CVUF5A9CSo2pFxqgYbVErVyv64efpGkUAFpMn7vzE6xkBbWjPUzfqeaJxFNoQuZYeTEfeuZq",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-6",
+      "timestamp": 1795161600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002220844550515485,
+        "windowStartPriceUsd": 0.000002220844550515485,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f9632a1c7b6f1f494c4e44d6bf46e82fac181ff1fcdd85045bb5d722bf521bd6",
+      "anchorTx": "3vXa86UGbRUs4fzsm83TbDaoSrCGFCiqhyN7FpkqDM1MgHrpFyLAz85oeVb7WhNzbTqaRsmgTVBMWEstzTABEbJa",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-7",
+      "timestamp": 1795165200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.4729911224485,
+        "windowStartPriceUsd": 72.60131524572625,
+        "movePct": -0.1767517886465615,
+        "rangePct": 0.1769081327910462,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $72.47 and has moved -0.18% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "9644d00c2c963a1b383ee470caf9daffc6835b24f5cf6ab6d28271de5f795155",
+      "anchorTx": "4gBCuWjSNkg8ytja8oYgUQB92bW3xDMyodgrSbzBVSWHo4t1iWP9VUyHjJQVZS5MVrDto38p2jutisfcK4duGnSn",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-8",
+      "timestamp": 1795165200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22759301035585694,
+        "windowStartPriceUsd": 0.22701862388373126,
+        "movePct": 0.2530129300844749,
+        "rangePct": 0.25269325677792503,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.227593 and has moved +0.25% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "a7352909897514c88adf4ab4d6af7336d294cb7b5694fdef722f5650edefb1e3",
+      "anchorTx": "3axKcWAyR6xY2jsTcfjBVsaJE7DwF5mWszvriHsWn7MFXaqf76hmyZnQmrpWYyiMATeUMTeZG7P1DzRoKNGk8vAa",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-9",
+      "timestamp": 1795165200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000022035381965799916,
+        "windowStartPriceUsd": 0.0000022035381965799916,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f33835e334254b3a8ebe783c0a7d8ce577b0c9206444afd26f974a14ad9403dc",
+      "anchorTx": "3X66vmKUnNy3HrPPPPaf5tLDokq3pvxjoTeYATRizteQhwLurRbtX58sL4Xtaz2DYkf73XNVmKichfBswaENXHBg",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-10",
+      "timestamp": 1795168800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.98282413913758,
+        "windowStartPriceUsd": 72.4729911224485,
+        "movePct": -0.6763443535575269,
+        "rangePct": 0.6786393229283503,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $71.98 and has moved -0.68% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "94604b23b8a028c35fd4f2e2fcafb687cf11cdaed5ab11d7d1ad1f8243b2553d",
+      "anchorTx": "4KUbFotm3kMjLY2zsd9YtQLP2qThZiiVL8DN1oBdYx1ACLHxsJLw27HMec7AwjC2XdYQgunMSycNbokbq6Rju1gw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-11",
+      "timestamp": 1795168800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2273171060709043,
+        "windowStartPriceUsd": 0.22759301035585694,
+        "movePct": -0.1212270467011458,
+        "rangePct": 0.12130057125122554,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.227317 and has moved -0.12% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "d74a2a2f97b99ad6900703af8a3d117b3b01cacf872ad731087b2bc8093e3b41",
+      "anchorTx": "4iKXu7mdgcpxPEbiNpc3VZsdU2L3kfbPdHqkgFSbLACLSoPbDRRLgsWQbY4MHNW3cQ9wFySTRk388ZUF7tndEeWL",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-12",
+      "timestamp": 1795168800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002197478488179079,
+        "windowStartPriceUsd": 0.000002197478488179079,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0daabb23d04b56fdaea069e6329a5123d718a2e0a60ded1e85b3a36a14933c57",
+      "anchorTx": "2qX5X5Rg9PPe5eW7ENcZxbJ7BpmcGNX3QrKYfjyjuR4kopdLtk2sG47veomWGc8EZLAabsBtdwVuN4WHVWE5HFc5",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-13",
+      "timestamp": 1795172400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 72.37047337930733,
+        "windowStartPriceUsd": 71.98282413913758,
+        "movePct": 0.5385301907861416,
+        "rangePct": 0.5370840110115506,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $72.37 and has moved +0.54% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "3b15eea2fb3a01175e421eb59ac243dc4e5cf97858759075d60b34df6f2ea3f9",
+      "anchorTx": "cYLM52thqwvXKmJRbPfYzv7cn9BoDmKiZq9P5xKaMrjURa2TG4z5CKnsnUtbaD1ZWRrggUgS5FBMh9qZUX44GbM",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-14",
+      "timestamp": 1795172400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22851408699635742,
+        "windowStartPriceUsd": 0.2273171060709043,
+        "movePct": 0.5265687858439291,
+        "rangePct": 0.5251860529327542,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.228514 and has moved +0.53% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "64706393004a6cdc67e79ef75f8d4ca290d83121fb833d61f571cd1e252b975a",
+      "anchorTx": "2P4G5D8x9C62tURUxtrwfkPLfSySBZT8dRVn1A7Eq1nbATL5rNTBDweZb4Vf9X3wfqJaY6c7NMCFs9h239P5vgUg",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-15",
+      "timestamp": 1795172400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021961687391454517,
+        "windowStartPriceUsd": 0.0000021961687391454517,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "abc1f0a1df5d936326510ddf7d4b6b89a3a0715dc5307f8814da5ef3c17089b3",
+      "anchorTx": "2XV97HtsMXTD5JP4rSWreWp1UWVMHrFmkPk88tKE6b7ERCN3NNBxyyPSyNSQh2hgzb3vrDcSaEsd2fV2GP8xm3Jw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-16",
+      "timestamp": 1795176000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.70269978305019,
+        "windowStartPriceUsd": 72.37047337930733,
+        "movePct": -0.9227155289660841,
+        "rangePct": 0.926992279825216,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $71.70 and has moved -0.92% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "2ca7b63399605050d50a8e2bd0c27c93c5ac5b1fca61d484b654cb5d5b93bc6e",
+      "anchorTx": "4nyQ8kFehj4E5MTkHg1kztakogCQqHEQz7QcFAZmt8zuGxKZTES9PyQo79NTRtpmUdwMGAnvftbQAKiBLfKPMnuq",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-17",
+      "timestamp": 1795176000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22919805800575704,
+        "windowStartPriceUsd": 0.22851408699635742,
+        "movePct": 0.2993124049330614,
+        "rangePct": 0.29886513472194004,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.229198 and has moved +0.30% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "a027744e684505e91359a620dbdb3c49b0e542742c77de1318f143f95e578014",
+      "anchorTx": "5e4haATf5mZsqC3CSuQhGWrQZ5tzda8FvEDNTc8qhkJmh7sZsLSMuGh2Gg5hbEme29bta4rpPSd32Agd9V3213x1",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-18",
+      "timestamp": 1795176000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002178203863399382,
+        "windowStartPriceUsd": 0.000002178203863399382,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "50b412cfbf421fb2f19406858b527e829c78e067f789acc8eaa8a3cba75a48db",
+      "anchorTx": "4JQhJ7CS2k2muM2cugrnjz81eF9kRsKrfdTkhwoXBdamYhpqwFjE61kqSj5rbxcpaLZnQCvg9Jswo8qbUJ1gX3XR",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-19",
+      "timestamp": 1795179600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.09639146777506,
+        "windowStartPriceUsd": 71.70269978305019,
+        "movePct": -0.8455864522669678,
+        "rangePct": 0.8491767138912026,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $71.10 and has moved -0.85% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "4a32ea334463e31cf627105a4d6d6428fbb13bd42acedd9e3df04820c500cc87",
+      "anchorTx": "gsdfY9yeD5WRrbSBQdk2GbpLMgo2W3EFRTSeMrDxX2qFLwVqby8sRSzmax8mrypVUGFenvd4hG7qYWjrivGC2LB",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-20",
+      "timestamp": 1795179600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22995746771372652,
+        "windowStartPriceUsd": 0.22919805800575704,
+        "movePct": 0.33133339548208657,
+        "rangePct": 0.3307853942428348,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.229957 and has moved +0.33% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "9f0b1de003811486a3ba23b01fbf9cc1b17002ea98d6c4d7e9d67821819bffb9",
+      "anchorTx": "3H9rjRTgQDbH7s4Vwa8XgbVAm8HRYwSsiZeLQe9tGBXrzeka1LYwvKPTGjxM9tMC16Xyg8Dr5mZryEBycMDYMAtc",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-21",
+      "timestamp": 1795179600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021745032123552807,
+        "windowStartPriceUsd": 0.0000021745032123552807,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0d62947a795b55f3dd5e79224aa6ac598674efb30bd0c401f0c0e37fb4a15a81",
+      "anchorTx": "5siwJmky1uWsaoEBnXeYRZi9DkWfzAJV4tmdKhWTT1nVNCgFPvYraLvgx7YzeJQQBTu8GSBU1DmmYihB1jPhWB6p",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-22",
+      "timestamp": 1795183200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 71.27113145146774,
+        "windowStartPriceUsd": 71.09639146777506,
+        "movePct": 0.24577897708335417,
+        "rangePct": 0.24547731127104733,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $71.27 and has moved +0.25% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "91a6efe930bca8ce15537ce9140e61af5e2f42e8d29af59de883f3ebda1c7e97",
+      "anchorTx": "4Sp4oWJBUWfgMpfUpy7LMAfhNTGJAnAPykei33ZGkBFRnSuxHWU6N1RfFAHsRtgVm8YrGWc4x5H99eYhViBPcHBg",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-23",
+      "timestamp": 1795183200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.23347692580356705,
+        "windowStartPriceUsd": 0.22995746771372652,
+        "movePct": 1.5304821908292587,
+        "rangePct": 1.5188592556237173,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.233477 and has moved +1.53% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "7da5352d9ca402eb555da201042b26b614539b5dcc48a8c3968af4b5aea35639",
+      "anchorTx": "t4GAxxGA5XjMB48TT8wWXaG8vf6hibbwZuzGmk6CAyWws4fYh5ZXW4AXghYvhmdPWyMCBRFS5QHtuQnoCa7ZbVo",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-24",
+      "timestamp": 1795183200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002151861502634975,
+        "windowStartPriceUsd": 0.000002151861502634975,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "c6182184858b2116a4ef7eea34f32fbc7f1eb7e40ffb03c7a9ed643ff6cd10d0",
+      "anchorTx": "3iN4JheEmt6b5f6TPcSRPLtMHiZc5eBeBzbiezhgH3WyjD5kGNeaNEMZLXiXMKkDCt83jkcja6dXijn1soR1ASMK",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-25",
+      "timestamp": 1795186800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 70.94819649245159,
+        "windowStartPriceUsd": 71.27113145146774,
+        "movePct": -0.4531076642666397,
+        "rangePct": 0.45413652797388177,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $70.95 and has moved -0.45% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "c7553d4643969078c36c14d0bbe5f16ece297db35f2945581dc1c9afdeb386ed",
+      "anchorTx": "56kNDJuExhL2fMseL2hRtJWwPm68rpHK38EHxSoSbnZKhZHyW3WT1GBNgnAPqpfM9bDqQhi8aqyFAqBxDUtcvX4D",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-26",
+      "timestamp": 1795186800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2306705122963682,
+        "windowStartPriceUsd": 0.23347692580356705,
+        "movePct": -1.2020089340905524,
+        "rangePct": 1.2092767413248542,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.230671 and has moved -1.20% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0c66e45e66e225cc90361b4b6c0ae4f985e88e2e4e12a890264f4965bc71e050",
+      "anchorTx": "3S3RToadWsQkqJUaRyB56an4hwUQTF3tTMGkZ4Yc5kLXnURuzMsyjXP2DeiPmzTrCokY7SU4ozDZPwhxiQTUEsN9",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-27",
+      "timestamp": 1795186800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000021414831237203694,
+        "windowStartPriceUsd": 0.0000021414831237203694,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "ca15995afd1277c2a3fc3bd80581584e032990eff063405bde58cf19fe5ad068",
+      "anchorTx": "43ACm38iM9HVH8tr6y2o7AQKbjUnZSXLZhdrqZpoefy5U5FYLVxrxUwnPYAq2Y1LiZZ7iUdtYP5Qvk9LoxM41iNE",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-28",
+      "timestamp": 1795190400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 68.28202445553553,
+        "windowStartPriceUsd": 70.94819649245159,
+        "movePct": -3.757913757821476,
+        "rangePct": 3.829875466350178,
+        "source": "coingecko-history"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "paper_buy",
+        "assetId": "solana",
+        "usd": 25
+      },
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.28 and has moved -3.76% in the last 60 minutes, which crosses the 3% threshold in rule \"sol-move-3pct-60m\". The rule fired. The proposed paper action is $25, within your $50 auto-approve limit, so it was recorded automatically. Paper only — no real funds moved.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "e93c23c39427bcf9a96050824d1fe329636f4457bffdb8e4df702af6e24801c7",
+      "anchorTx": "21q9J8uSWdRqSJWDjkt3S6dru8rzvXrDfRYNaPwR8VMJtQkdeBnG6dgagtmcPzUiQFEGLZahArb9S6NQ4kXk35ir",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-29",
+      "timestamp": 1795190400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22205530523126168,
+        "windowStartPriceUsd": 0.2306705122963682,
+        "movePct": -3.734854090945789,
+        "rangePct": 3.805927001095197,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.222055 and has moved -3.73% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "01e3d2bec6fee3c70767218dd0e16beaa3d46d3dfd736f5765f9485093ddfa92",
+      "anchorTx": "41aL5GbvcbD3LRzextiJN7sSfrz9iQBM5HvBGqzoz4g8UT1rBSFQxTsA2BFoE64eFso6fu42pq8XX77AYdjEyztd",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-30",
+      "timestamp": 1795190400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020706265298585887,
+        "windowStartPriceUsd": 0.0000020706265298585887,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "70a182419a8f7f3057ff5b92e654bc6b1de2191a3efa58af420911c733f2196f",
+      "anchorTx": "48EVQcV1nF76mF727pQGJGmDmKie281W9p2FowCUoq1W7mYni1KdAiarmiWRbfe7XN4FHSfS7caY3gWJpyd9jKR3",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-31",
+      "timestamp": 1795194000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 69.3861986711445,
+        "windowStartPriceUsd": 68.28202445553553,
+        "movePct": 1.617078908268148,
+        "rangePct": 1.6041090536817941,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $69.39 and has moved +1.62% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "dbf76d7ed5f51d418ee67cf6e1df7182cd84d3254b25a73b39cedcc076110ba5",
+      "anchorTx": "2efyv2k94ruf8V8Cqnn6wLciPY6hH2s6aMBMCpywLhxGAiTNW9KrcENE1xqR3MHBwnYRVtkmaXbdV5CaBrkgvxLm",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-32",
+      "timestamp": 1795194000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22261327298626804,
+        "windowStartPriceUsd": 0.22205530523126168,
+        "movePct": 0.25127422847441294,
+        "rangePct": 0.25095893091568994,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.222613 and has moved +0.25% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "335ed12a507c82b5077baada6310315a90ac1062e7a127f5d7dba47930a495bf",
+      "anchorTx": "4AJWFgPqrBG1UrWzbev14SDpoFgmFdT8LuxLgveE7qgSEW7vRVwyE7PrNnxeHBofwzX91cANUo2sG15fwqZtRXDZ",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-33",
+      "timestamp": 1795194000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002073013517008524,
+        "windowStartPriceUsd": 0.000002073013517008524,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "074db1d00ce8e4a0e387104ad1f2be62f89474650c7f50831c5604fcfc68e4ff",
+      "anchorTx": "46oMG8i33ATwrjTUiYHxmqpKBt84GJHnQmdrHKKbvBjACxzvF6PK1orKVgpxfaYaPYG2Dgi75wfzBcUyWnFDNfF1",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-34",
+      "timestamp": 1795197600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 69.18845079339367,
+        "windowStartPriceUsd": 69.3861986711445,
+        "movePct": -0.28499598124412767,
+        "rangePct": 0.2854026743202156,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $69.19 and has moved -0.28% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f020917a804298e3361ca1758fa67cfcaf27d613a88fadc373d7431ca28b845d",
+      "anchorTx": "wCRYWPBWwQ9DwnrkjorirQ9JModQEBJiEqEAXoRW577CLNoA2yeXAFEKZxfRZC3XDghsGDLC16kCLQMZYwsA9uW",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-35",
+      "timestamp": 1795197600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22322292316126552,
+        "windowStartPriceUsd": 0.22261327298626804,
+        "movePct": 0.27386065836024276,
+        "rangePct": 0.27348617284350607,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.223223 and has moved +0.27% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "85a62dd00cca5176e5ef3208869f163dee8ec5f60569de05172655e410c77763",
+      "anchorTx": "Z4axExxKMEdYbzsgSFrjzvvVeuhztJtekvPw69VQ1bVJLKPQB57T4NjSqQmnUmu4BhQfPDMGeHsVH6yyNeRdgcU",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-36",
+      "timestamp": 1795197600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020674884107041607,
+        "windowStartPriceUsd": 0.0000020674884107041607,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0f154c7e1b97f2a050e53fc71396072c290fd3192ef41c96164f28d793833617",
+      "anchorTx": "4ZixjMv5hLRb6fEi5fxfwAimXoVSyQuobK631t3Xd2Gjmvj9py5iR9QQ4vceetoyXaHYoyzKt2svgUa2CmN1iT2R",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-37",
+      "timestamp": 1795201200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.87413514164106,
+        "windowStartPriceUsd": 69.18845079339367,
+        "movePct": -0.45428918865548557,
+        "rangePct": 0.4553234312162008,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.87 and has moved -0.45% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "10f9fafa7cb9eb0ef1eae906bf7c06a4e300ff919c0bd10a254698e12d728090",
+      "anchorTx": "3Bdpg9iw1xCpCiagUUsYdbPg3bpbhRTebmu9qjr1GrgP4FX7tUuvMMHfg3qApYi7Fzx4KSwYLKYUVtMWFGBdd2qb",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-38",
+      "timestamp": 1795201200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.224114147589174,
+        "windowStartPriceUsd": 0.22322292316126552,
+        "movePct": 0.39925309430009787,
+        "rangePct": 0.39845766701757607,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.224114 and has moved +0.40% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "b9f4394242d9a09c1a0ffe9b7a9b5dbf608c4905e22a1f6d419f6bda791ac94c",
+      "anchorTx": "43PPqt7s8mUowF4NYkiU6rk74Vnnc7aQWrGWrsTC8LJPi9MRumxnBBYJtGyfDG7EHrN8FqiNSsFymmuNhETTbESY",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-39",
+      "timestamp": 1795201200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020773125816292856,
+        "windowStartPriceUsd": 0.0000020773125816292856,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f03daf31c349f292ab24b5cacf40b5cb0079d2343e7ac68580f1f5d55521e6f3",
+      "anchorTx": "3f7x3S9ZFEzXCE2yVwW4WcwSZ5VaJ77nZE2AhymnuRAcUVGbQUReVfRQS8qkQPWYrNMUYeoUbZHrxxAqUvSYM2Zr",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-40",
+      "timestamp": 1795204800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.13818718341331,
+        "windowStartPriceUsd": 68.87413514164106,
+        "movePct": -1.0685403986768944,
+        "rangePct": 1.074279956341091,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.14 and has moved -1.07% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "752d8aea1b087a967c84b7ff5a8bb7f38109472d03a232363c19629929e571ca",
+      "anchorTx": "3eFoYnFRtooKMmuNoHFuk6jJtHEV8RqVRgAA9x4zqoTc52Re73PecVAJvetLzgj3mRahyXvL448d2VDRrUgLksV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-41",
+      "timestamp": 1795204800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22648342687462836,
+        "windowStartPriceUsd": 0.224114147589174,
+        "movePct": 1.0571752434824004,
+        "rangePct": 1.0516165286835946,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.226483 and has moved +1.06% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "02f488436590b89effd534b95d5cbda3ae0e592f15ee358842c25bee07f16f9b",
+      "anchorTx": "TxcLGTC11j72YdqJNavzBYCRGMkx16CQ1c2qPUaBkUy2M3xkKXazbacuZUW3ngRUGxpNKwtpFobinsV1QVK3gDf",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-42",
+      "timestamp": 1795204800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002065886025278001,
+        "windowStartPriceUsd": 0.000002065886025278001,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "de8d25997fc9bd7282e8e4c25e07391661cf5a4f0e5d8de3e2d8d06aa2303378",
+      "anchorTx": "64a3bkVvq968JQWj8XLBwxj26QrTv5tCknDjk2hAtkQ43pmEEJ4jU33YGYDcyP8AzfmuuHWapkMEuL8pGjZo5Y1r",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-43",
+      "timestamp": 1795208400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 67.38007713188284,
+        "windowStartPriceUsd": 68.13818718341331,
+        "movePct": -1.1126067229963086,
+        "rangePct": 1.1188308164376282,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $67.38 and has moved -1.11% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "1d892faf0dc3c01ed3b617590ae8b34307f45d2788e4769d6b53a1b6f14bf826",
+      "anchorTx": "vK7nMikb6vTSfBwvr6eQzPFV7t3C2ep9e5KiAx2cUGFZiHUcwkvAnffvdMZWZBVpNcnBhHjnJRovVVDTENkwDNF",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-44",
+      "timestamp": 1795208400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22108490853881496,
+        "windowStartPriceUsd": 0.22648342687462836,
+        "movePct": -2.383626215088041,
+        "rangePct": 2.412377243276824,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.221085 and has moved -2.38% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "5ee4ceff876f966f5d3803691fe783ead7392b63462d1edcbb2fcebd0a1eb142",
+      "anchorTx": "2chRfESRfoaSNFucpJ7ssFcf4RL2kH8DbGSCxyqEm9SJMFs36iKwsc7w6Un89tcMstJrvPks9WZsLxcJMTD7e6F2",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-45",
+      "timestamp": 1795208400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020433088311528644,
+        "windowStartPriceUsd": 0.0000020433088311528644,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "34fc4fb554ec642c863fd6e1c1b4360abfa7e01c7dd38383002eb4c42b880c28",
+      "anchorTx": "48cKcmNihfCbCQhhGQipjZQYyF1HeFJQgt48tBwGhJ5XoEZwPbVTW6kzFtYUjayeqqt9s5GEsVBB5iguCqStJT2q",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-46",
+      "timestamp": 1795212000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.95996308070458,
+        "windowStartPriceUsd": 67.38007713188284,
+        "movePct": 2.3447375189693442,
+        "rangePct": 2.3175670864675,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.96 and has moved +2.34% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0245b7e2db569079470664757988d65dae59becfafc02f89cda0b8d19af5938b",
+      "anchorTx": "5NDfugHCt1Zbd51kym9yFneuvanHCPyVh2Zq42j1Q52oKzm96APFmNybqEqTNALdbpiYVusSMwMYtTAFJLXoukkz",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-47",
+      "timestamp": 1795212000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22639238107397971,
+        "windowStartPriceUsd": 0.22108490853881496,
+        "movePct": 2.400648949873004,
+        "rangePct": 2.372175150947816,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.226392 and has moved +2.40% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f6cc216f01c0e4570ffda175e92a033f61ffd65bc484f10b69ee225679515183",
+      "anchorTx": "2CbXnAmUx4UmoFazptYDJjEvGkAnsfLiWgvqkq1XC7C6dhuZiP3LkywoSvhsVVevJg3iMeh3kRSiSpkA1n6hid3x",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-48",
+      "timestamp": 1795212000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020953491550450395,
+        "windowStartPriceUsd": 0.0000020953491550450395,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "6d01022c7ae6cda233ed459d46a401ca6bf92b0469a6c06a0452cba3108fc4d9",
+      "anchorTx": "4LZAYVCBTQd7yDn5mYLVdHqF87pGrpuUnxAc5TzW9vxQ5DkEsPrM31nViu7uivRSiMM9y2CdMGGSqJhzSx7ujwRt",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-49",
+      "timestamp": 1795215600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 69.22753189449102,
+        "windowStartPriceUsd": 68.95996308070458,
+        "movePct": 0.3880060281837755,
+        "rangePct": 0.3872547423114775,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $69.23 and has moved +0.39% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "f0478d06f2c032ec52fb9b6f2ad37b550ccf42552c7cb4dedc3ebad7da1e3112",
+      "anchorTx": "3EekcThUGZW14pdB8mB2zNQFx3kopNwmK5KnbrqFYU4bvBh1LHHG1bri77YC2LhC27kauQiyN6aDejgT9zvnGytP",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-50",
+      "timestamp": 1795215600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22874282426018164,
+        "windowStartPriceUsd": 0.22639238107397971,
+        "movePct": 1.0382165579299476,
+        "rangePct": 1.0328549225174624,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.228743 and has moved +1.04% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "5ace7d952296e8aa70577f0f57e96cf09b28832ca549c7236f9eb0a6667e6544",
+      "anchorTx": "2zyDnUo3TtpKUJdqX34GYY8Zq9UjRNrVxwYPomtnmpQKjUbi7BZpoBcoP9ZDYE6NuTzhfgRG6ae7aVw6nynWuMf5",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-51",
+      "timestamp": 1795215600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002114615585425372,
+        "windowStartPriceUsd": 0.000002114615585425372,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "badfbf2d91bc814892230db4dbb818633ae0b64353e95cd9c872f27144b421c7",
+      "anchorTx": "2GcoePVrjPbDCgGfUFRMkD9oMqUBBiyz2vkENXCR6pQ1JJT99vTayCBGjyAjtcDA81JEhv2Cmbds3Qx45Hx5XQGP",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-52",
+      "timestamp": 1795219200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.75713504015319,
+        "windowStartPriceUsd": 69.22753189449102,
+        "movePct": -0.6794938971026184,
+        "rangePct": 0.6818103268831114,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.76 and has moved -0.68% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "3a57aa2cc33cd4056938c067717494cf0b2925f3752ddfa8ecfb35261dbda0cf",
+      "anchorTx": "2dymeCzBWAqfQVx76RhRMSCkbm9zYcXoPAWG5TMFbM1sLGbEhqNvqMLUgRpyFDweYDoJ85jUtHDSbrp2hKkHfrkV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-53",
+      "timestamp": 1795219200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22750434554048266,
+        "windowStartPriceUsd": 0.22874282426018164,
+        "movePct": -0.5414284464243061,
+        "rangePct": 0.5428981489310178,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.227504 and has moved -0.54% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "919c9203e7dbc6336bec280e17eec242732b060e606b2dac1511524012029765",
+      "anchorTx": "iqDoysKsTQyotisgkABLccpNTFuQQmPkS4WM8FTLc6jPnZujaeXGdihsTEH85tDFKgKstoJj6vPq4CB9gGRcdJ6",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-54",
+      "timestamp": 1795219200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002097328906877303,
+        "windowStartPriceUsd": 0.000002097328906877303,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "d46d4d7b56c29815377babb5a3f00976e07af88a54a3568ad4b4df1bf21f0335",
+      "anchorTx": "5Tiy9s6PnwPeyTajviJ5yPHMMKBEdnNjjvU8kdJniiJMukRRkQ91K4yECzDdXga2LDKcYiFZU8FBPAgxRb59hNnc",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-55",
+      "timestamp": 1795222800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.8485670459347,
+        "windowStartPriceUsd": 68.75713504015319,
+        "movePct": 0.13297820761164386,
+        "rangePct": 0.13288985034110315,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.85 and has moved +0.13% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "53aaa282b6d31f315e4547bce48314f2c2083d5da59eb4f198f086c5fff24c7d",
+      "anchorTx": "37fMwZ4PCvhTQDH4nntSjnGp9dxNAaB8NCSymeK25iGVUYXTPm1M8mbYppu5fQfv4g63iygpLciPWwPbvepRa2PX",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-56",
+      "timestamp": 1795222800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.22947479397489853,
+        "windowStartPriceUsd": 0.22750434554048266,
+        "movePct": 0.8661146360675785,
+        "rangePct": 0.8623800362115023,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.229475 and has moved +0.87% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "ad0fed0a7903c3a0ec6c947b26efbdb3f226426d7f8f9b3a3b55a9c4654005f8",
+      "anchorTx": "5xN3Q2peDDryBLzGYYWMe9X2pKhn5ccaoBMMEBjHT2TsJn5rSwvbhytGbYKDANE195ynyLZP9QN43RUTJtxPYRN9",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-57",
+      "timestamp": 1795222800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002086804574099216,
+        "windowStartPriceUsd": 0.000002086804574099216,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "0166826dbc00ab8b7cc88678948c605d402ff01b2361e32b9206245162a6e067",
+      "anchorTx": "2nT3viDT1vBrUHJBzF6Csz6VBFJgtTwyMde4CPjD5uTLzAukBitj5sVSnbBcSbVdT4bXEWYhB37jRovkLYJypLf8",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-58",
+      "timestamp": 1795226400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.72469933343771,
+        "windowStartPriceUsd": 68.8485670459347,
+        "movePct": -0.17991327606621882,
+        "rangePct": 0.1800752657211908,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.72 and has moved -0.18% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "2f912e3e9c9940ea62d106c4f37071e19df24842e818dbecc2db7246dfc9614c",
+      "anchorTx": "i5KYHFkkckZUvJptkuPfbD9h8wAZt7bVEQCi81Tz1krxE2x94osH7vX2mxEJ6MAmH5h94i3xQzM7gsa85cBLZaV",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-59",
+      "timestamp": 1795226400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2273143858002746,
+        "windowStartPriceUsd": 0.22947479397489853,
+        "movePct": -0.9414577249213038,
+        "rangePct": 0.9459103981785467,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.227314 and has moved -0.94% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "b9144ce272277a3bb1d12f53b03fe4962f7f4e9b0bfd84ff11948faf135b061b",
+      "anchorTx": "5GRJa84T9wx4DzrSWJSyR48nQpo8xDKXXHsEWaGMe5iGtRbnrcXGRkvDZiJi5rDhmn4cYeV93pEMiChicWNtgFT7",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-60",
+      "timestamp": 1795226400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020775132292999886,
+        "windowStartPriceUsd": 0.0000020775132292999886,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "8f799457f737a0a05272e077ca398beea17cc955e05ed6edd4286c13bfd3ee74",
+      "anchorTx": "2Yx6TctgTzPsXFoaQmzFuAY6E78schFvQwxuYywCrgsjBZCHaEUwBfw9DoiQN2rL4ygUqP6Rw2Hvu4gMKEnPQamU",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-61",
+      "timestamp": 1795230000000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 68.50185141488683,
+        "windowStartPriceUsd": 68.72469933343771,
+        "movePct": -0.324261758454078,
+        "rangePct": 0.32478834064639495,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.50 and has moved -0.32% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "578f2b309b8045cb559eb4086c0b42cb2ede321782f6b444f6e11802568f9176",
+      "anchorTx": "5hPcLzmQaavCEe7ZDbwq7XARMzDY3KBV4zoiocMsvVZQbv5xe3FPxR6QhtLat8mTTvJ8GADEoTwNrj8nrz1RRb26",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-62",
+      "timestamp": 1795230000000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2240494603517473,
+        "windowStartPriceUsd": 0.2273143858002746,
+        "movePct": -1.436303926402601,
+        "rangePct": 1.4466933833365356,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.224049 and has moved -1.44% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "c436a17ad904a12e27596ab1c716ad8646cc6d6ddad3d809463288e9e66facc1",
+      "anchorTx": "ycrq44GCxWFMick2AJZxiByRHxMYAjqyjKJzBb5dstANNH5zMhTfzw3nL2Q5QjfXteEvEsebyphShkSEAmWu4nu",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-63",
+      "timestamp": 1795230000000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020737420092773236,
+        "windowStartPriceUsd": 0.0000020737420092773236,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "a4d3575f641192ec8c8cdfacbc239a0756f5cdd46282770f776f3f849d14c1dc",
+      "anchorTx": "u1PBj49NtNyJvrwzQ82kCayrtij7iiv34BCjt3Gppj4W3VQQDHsZNeXXRMkExHw39A1MMNYqrwt22hJ133bv14v",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-64",
+      "timestamp": 1795233600000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 66.20929720468158,
+        "windowStartPriceUsd": 68.50185141488683,
+        "movePct": -3.346704012888964,
+        "rangePct": 3.4036592126158034,
+        "source": "coingecko-history"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "paper_buy",
+        "assetId": "solana",
+        "usd": 25
+      },
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $66.21 and has moved -3.35% in the last 60 minutes, which crosses the 3% threshold in rule \"sol-move-3pct-60m\". The rule fired. The proposed paper action is $25, within your $50 auto-approve limit, so it was recorded automatically. Paper only — no real funds moved.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "9ddea1307b83df4fb7859929eae190ca3a272af61e4c91a51c1b9722b9d5d3af",
+      "anchorTx": "8DTdq2bm5or32KLvgz8wv9wEQ3Svk9GLL9yGCHwinKuKBKvZ4Jwtxkn4sB16Wui3vac41Rb7WdaSetjfQyumPqp",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-65",
+      "timestamp": 1795233600000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.21457874122563309,
+        "windowStartPriceUsd": 0.2240494603517473,
+        "movePct": -4.2270662519095685,
+        "rangePct": 4.318335707579188,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.214579 and has moved -4.23% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "51e172d59010eeddcd1d4045a054d660ce96cb2e622f5fff2ec0c2de38ac2190",
+      "anchorTx": "5tDiv6cysCTzqNBgRx6uWqUf2suupGAo2BZdmqaapFesdNutzmUvH1fav38idVCViXkVo9sYtBgwqjXKXvQKWyDi",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-66",
+      "timestamp": 1795233600000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.000002005385272022043,
+        "windowStartPriceUsd": 0.000002005385272022043,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "434b5a1b0a4d6bd2acb4bd12e7b1168cd7f68872b2dcbc4ec0e8e752c1a4e396",
+      "anchorTx": "iJfA9NYv2joy6ENDyu97miyaZBUNxuoftCQdKSgXkK1ffg7NSMdWpYGZL3GHZoWhp6e4qTJVQHUNuxyv6gHc3Es",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-67",
+      "timestamp": 1795237200000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 65.97664099126305,
+        "windowStartPriceUsd": 66.20929720468158,
+        "movePct": -0.3513950808136226,
+        "rangePct": 0.3520135599804066,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $65.98 and has moved -0.35% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "1311de98e70ba32a5f47a3bb48e53c00eb8c14e8964af551c1a0277846b190b0",
+      "anchorTx": "3rwxTNNQhdmELTMxdJQWXLmJ3uybotALHnMVUg8BFoRcWZBf4z2yAyMQtbDtv4Z5agg66DpikmfUfgd8Zf2YtBGz",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-68",
+      "timestamp": 1795237200000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.213294083990499,
+        "windowStartPriceUsd": 0.21457874122563309,
+        "movePct": -0.5986880283649512,
+        "rangePct": 0.6004855459026417,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.213294 and has moved -0.60% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "ca5f937fbc3cc0bcc6e719f1d854cbd2a480e7df233e5b22cb17edf909f9cdf5",
+      "anchorTx": "5a58zhVpfRydgYXgydeiKwtbjueVLKm9fxKLZ4e4aU1hpXPPJFaHKsQk5GKxvU9q89V7k3qMXGG6QMZSufRVERdw",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-69",
+      "timestamp": 1795237200000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000019889269422879665,
+        "windowStartPriceUsd": 0.0000019889269422879665,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "1530ad92268aa19387790249fd8626d3a0f40597bde0efab6a71238659d74621",
+      "anchorTx": "3eDELb4SH6qGcWGRQAE5Q4TRWSrKA17EzgNKxMQUCjmL5wWwETjM6geDQJ7eoVjj2ck3LaWjF9TpYPjcxgKgnQph",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-70",
+      "timestamp": 1795240800000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 65.35385392531192,
+        "windowStartPriceUsd": 65.97664099126305,
+        "movePct": -0.9439508538083988,
+        "rangePct": 0.9484271971208855,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $65.35 and has moved -0.94% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "27f750fa324413bb100334516ad49ed4d7c2cf5ef452bfb7d5531cdb31e17574",
+      "anchorTx": "2J95BZUmezPfhnXZRniXJsvoYeMy1HR4tbpzcx1hff7qzXSkcjfeA8uspuSnMXpdw9GU51hVLyYvnU5kDrayCqhR",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-71",
+      "timestamp": 1795240800000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2109731143512776,
+        "windowStartPriceUsd": 0.213294083990499,
+        "movePct": -1.088154718498798,
+        "rangePct": 1.0941075097451687,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.210973 and has moved -1.09% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "a97351137a22ae775ebb25eae253dac995902c7a930ee26f3090bbce932deda3",
+      "anchorTx": "4rZ5VRLYs58zCTv9rhkXuEHRyXCwwf9DBm22fee6sMN8YrTeRdF8oVc9jqLSrPFFGYeLuQoqso6ryZYPWuGFucUS",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-72",
+      "timestamp": 1795240800000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000019758182858341626,
+        "windowStartPriceUsd": 0.0000019758182858341626,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "d896439aeb63866083e912ca4bb7444980635ef66655a88200c801ac95a461a4",
+      "anchorTx": "3Qw2a6q5NZjxsAdRq9c1Fd7encXfSmkUzZhd5XiWbq3fUxEuyZf9oYC26hvY75LMRrGFxojnaqJJKjCHmv2GrFxc",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-73",
+      "timestamp": 1795244400000,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 68.16037536332165,
+        "windowStartPriceUsd": 65.35385392531192,
+        "movePct": 4.294347264075796,
+        "rangePct": 4.204078401175554,
+        "source": "coingecko-history"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "paper_sell",
+        "assetId": "solana",
+        "usd": 25
+      },
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: SOL is at $68.16 and has moved +4.29% in the last 60 minutes, which crosses the 3% threshold in rule \"sol-move-3pct-60m\". The rule fired. The proposed paper action is $25, within your $50 auto-approve limit, so it was recorded automatically. Paper only — no real funds moved.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "e548511dd3d6f8c89a0797bf82cd239a96bd3d1fb3e370b58c4bb7c2f6f608f9",
+      "anchorTx": "57ntJwfVq66K6JnvhfsBR3ckXf212NUyoZJQtJe1hp71nTUeUbv3CG1DCeQ9FeZyoGvDAeLdqewC2FfdSSrSWhqC",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-74",
+      "timestamp": 1795244400000,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.2160309464055569,
+        "windowStartPriceUsd": 0.2109731143512776,
+        "movePct": 2.3973822777521407,
+        "rangePct": 2.368985458974155,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: JUP is at $0.216031 and has moved +2.40% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "ef25074dbc14598c04f78798c50f0ec02b0cd4ed2a96b00ee6a3bc56c1268602",
+      "anchorTx": "Su3KezfsLUtLbUBfMFmEvc6Px6q8GigpM5Nqh9i2St7VUVQT62XS7FezbWdNoE3eqWb5bd7FxMUiVCXUMEJQ3a5",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "rep-dec-75",
+      "timestamp": 1795244400000,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000020361359088978563,
+        "windowStartPriceUsd": 0.0000020361359088978563,
+        "movePct": null,
+        "rangePct": null,
+        "source": "coingecko-history"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "REPLAY of historical CoinGecko data (2026-11-20T07:00:00.000Z → 2026-11-21T07:00:00.000Z UTC) — this is what TailGuard would have decided at the time: BONK is at $0.000002. This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "replay": {
+        "kind": "historical-replay",
+        "windowStartUtc": "2026-11-20T07:00:00.000Z",
+        "windowEndUtc": "2026-11-21T07:00:00.000Z",
+        "dataSource": "CoinGecko public API, GET /coins/{id}/market_chart/range (hourly granularity)"
+      },
+      "hash": "1151bfad062ec7271f23a225be90f23c0f506c1873908b1bfd8d2f0ae7bd9044",
+      "anchorTx": "5nSqF6F6on4DqGJL9dfEQDFvR7DM9do6fTaqTg8ktRraFDKjboR1LSx8zzfAM6VkfMExvpUxeFhzU9GD4LncVtDs",
+      "anchorStatus": "anchored"
+    }
+  ]
+}

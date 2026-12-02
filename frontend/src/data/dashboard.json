@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-02T17:31:44.370Z",
+  "network": "devnet",
+  "dataMode": "demo-sample",
+  "dataNote": "The decision log further down runs on labelled DEMO sample data; its records and Solana devnet anchors are real. Real current prices are in the LIVE snapshot section, fetched from the CoinGecko Pro API through the custom.coingecko connector.",
+  "watchlist": [
+    {
+      "assetId": "solana",
+      "symbol": "SOL",
+      "name": "Solana",
+      "priceUsd": 175.2,
+      "priceText": "$175.20",
+      "observedAt": 1796232674044,
+      "source": "demo-sample",
+      "statText": "-4.95% in 60 min"
+    },
+    {
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "priceUsd": 0.5415,
+      "priceText": "$0.541500",
+      "observedAt": 1796232674044,
+      "source": "demo-sample",
+      "statText": "+5.68% in 60 min"
+    },
+    {
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "priceUsd": 0.0000339,
+      "priceText": "$0.000034",
+      "observedAt": 1796231774044,
+      "source": "demo-sample",
+      "statText": "8.29% range in 30 min"
+    }
+  ],
+  "rules": [
+    {
+      "id": "sol-move-3pct-60m",
+      "assetId": "solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 3,
+      "actionUsd": 25,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "jup-move-5pct-60m",
+      "assetId": "jupiter-exchange-solana",
+      "type": "price_move_pct",
+      "windowMinutes": 60,
+      "thresholdPct": 5,
+      "actionUsd": 75,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    },
+    {
+      "id": "bonk-vol-8pct-30m",
+      "assetId": "bonk",
+      "type": "volatility_spike",
+      "windowMinutes": 30,
+      "thresholdPct": 8,
+      "actionUsd": 10,
+      "autoApproveLimitUsd": 50,
+      "enabled": true
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec-1",
+      "timestamp": 1796229074044,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 184.32,
+        "windowStartPriceUsd": 184.32,
+        "movePct": null,
+        "rangePct": null,
+        "source": "demo-sample"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "SOL is at $184.32 (demo sample data). This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"sol-move-3pct-60m\". Nothing was done.",
+      "hash": "a0b6b32f50e2cf449fe5d6aa0cf1d7bbae94be117ba2794e9a915e8992e81836",
+      "anchorTx": "4t7Zff11tsdCKmp8gU54ukj42kHFkN9ZUoB7HPsz9j8Sa3qUgxdqKXpQ37dfPT36tYdsDNcJJXbypZ4zFn17yRQN",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-2",
+      "timestamp": 1796229074044,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.5124,
+        "windowStartPriceUsd": 0.5124,
+        "movePct": null,
+        "rangePct": null,
+        "source": "demo-sample"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "JUP is at $0.512400 (demo sample data). This is the first price seen in the 60-minute window, so there is not enough history yet to judge rule \"jup-move-5pct-60m\". Nothing was done.",
+      "hash": "3ddf0584d322787b1496bec7ff8f77502631613c10ca695e6aa43088fcc23014",
+      "anchorTx": "3jbDPqYNAWZv8jwk3p8JCcYX6pBpd8K9XnbWbVvcMSsBv4trniHLssBJyCvGVN1UEMMP56ZAaDuf9AtQRKZ3EA5s",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-3",
+      "timestamp": 1796230874044,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000312,
+        "windowStartPriceUsd": 0.0000312,
+        "movePct": null,
+        "rangePct": null,
+        "source": "demo-sample"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "BONK is at $0.000031 (demo sample data). This is the first price seen in the 30-minute window, so there is not enough history yet to judge rule \"bonk-vol-8pct-30m\". Nothing was done.",
+      "hash": "ef929e867729100cf72f80aaff4fe7c207d2f515887df6f6dee27b5439da8f0a",
+      "anchorTx": "55QuSJgf7dPxf6ca62TLG8gAEspwuU8jU72b1QrjWww9W8rX39VPvZkTiaepdDpAkrDFfvKv84LEszAFMHZmV7EX",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-4",
+      "timestamp": 1796229974044,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 183.1,
+        "windowStartPriceUsd": 184.32,
+        "movePct": -0.6618923611111105,
+        "rangePct": 0.664090142071743,
+        "source": "demo-sample"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "SOL is at $183.10 (demo sample data) and has moved -0.66% in the last 60 minutes. Rule \"sol-move-3pct-60m\" needs 3% before it acts, so it did not fire. Nothing was done.",
+      "hash": "71205b4d5e4e45051a85728079ef913ff17529cc4f4083cc9ca3625c01f0f1e1",
+      "anchorTx": "5ZrkrKuspSaDX1AHtosYhEvWCMRJES7fgtCr6K7SY1TQe2BwAAzBhQj5zCwjFyDAqanSMwfUsV3jQXMUcsvKRBRk",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-5",
+      "timestamp": 1796231774044,
+      "assetId": "bonk",
+      "symbol": "BONK",
+      "ruleId": "bonk-vol-8pct-30m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 0.0000339,
+        "windowStartPriceUsd": 0.0000312,
+        "movePct": 8.653846153846146,
+        "rangePct": 8.29493087557603,
+        "source": "demo-sample"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "alert",
+        "assetId": "bonk",
+        "usd": 0
+      },
+      "explanation": "BONK is at $0.000034 (demo sample data) and has swung across a +8.29% range in the last 30 minutes, which crosses the 8% threshold in rule \"bonk-vol-8pct-30m\". The rule fired. This rule only raises an alert, so no paper action was taken.",
+      "hash": "2b5f31f4ed1d21439c12c3969a10c33b0c56ee95d12160896b2f80a877ac3897",
+      "anchorTx": "5X3CSX9fiWUf8f1KkWFJ9Bexn7GebX8cKBXafCc4WLP2Cun3eWGJ7s6RnsowRaSt9fLHzBtmNiaEdfcd1HQg2xs7",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-6",
+      "timestamp": 1796231774044,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 178.4,
+        "windowStartPriceUsd": 184.32,
+        "movePct": -3.211805555555549,
+        "rangePct": 3.2538199406397648,
+        "source": "demo-sample"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "paper_buy",
+        "assetId": "solana",
+        "usd": 25
+      },
+      "explanation": "SOL is at $178.40 (demo sample data) and has moved -3.21% in the last 60 minutes, which crosses the 3% threshold in rule \"sol-move-3pct-60m\". The rule fired. The proposed paper action is $25, within your $50 auto-approve limit, so it was recorded automatically. Paper only — no real funds moved.",
+      "hash": "55439431bf83c2043c58dc09cd1744dc09856f4da5f87178c5e02db491982fba",
+      "anchorTx": "55WNUondQU999qP9xZLzPGHpzx2ibp8hqyLAV5QFWyat7JeXfgfJBmPKq1bGuH3vpyxnqWU9T6P1329f7Tr9sFMS",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-7",
+      "timestamp": 1796231774044,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": false,
+      "dataSeen": {
+        "currentPriceUsd": 0.489,
+        "windowStartPriceUsd": 0.5124,
+        "movePct": -4.566744730679153,
+        "rangePct": 4.673457159976029,
+        "source": "demo-sample"
+      },
+      "status": "no_trigger",
+      "action": null,
+      "explanation": "JUP is at $0.489000 (demo sample data) and has moved -4.57% in the last 60 minutes. Rule \"jup-move-5pct-60m\" needs 5% before it acts, so it did not fire. Nothing was done.",
+      "hash": "07f138acf35d567dc052c5e4082db53a418f7f77d3b7657d2bd2b4d73104add1",
+      "anchorTx": "QeWujRNKKP8Yj8LZ2wMZdqqi3qfeHoQF6y8TJ2RyDpiVnXhNYYbLRaajQwQF1BpQRG6PA97fshUPDAfdfQuiw51",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-8",
+      "timestamp": 1796232674044,
+      "assetId": "solana",
+      "symbol": "SOL",
+      "ruleId": "sol-move-3pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 175.2,
+        "windowStartPriceUsd": 184.32,
+        "movePct": -4.94791666666667,
+        "rangePct": 5.059499043022388,
+        "source": "demo-sample"
+      },
+      "status": "auto_acted",
+      "action": {
+        "kind": "paper_buy",
+        "assetId": "solana",
+        "usd": 25
+      },
+      "explanation": "SOL is at $175.20 (demo sample data) and has moved -4.95% in the last 60 minutes, which crosses the 3% threshold in rule \"sol-move-3pct-60m\". The rule fired. The proposed paper action is $25, within your $50 auto-approve limit, so it was recorded automatically. Paper only — no real funds moved.",
+      "hash": "6ab941c702032795de37b2efa66ea2c083bebd224de5d841c4885a35a5c82503",
+      "anchorTx": "3zAcuhpRpQdihGdMtTZ7DLo6o8NJkMY7ChKh5BSZLJpdjS79rprXNyLrrMePAKx9WLEhj85kTLQ2399dFnaAh7x8",
+      "anchorStatus": "anchored"
+    },
+    {
+      "id": "dec-9",
+      "timestamp": 1796232674044,
+      "assetId": "jupiter-exchange-solana",
+      "symbol": "JUP",
+      "ruleId": "jup-move-5pct-60m",
+      "triggered": true,
+      "dataSeen": {
+        "currentPriceUsd": 0.5415,
+        "windowStartPriceUsd": 0.5124,
+        "movePct": 5.679156908665109,
+        "rangePct": 10.208049776395098,
+        "source": "demo-sample"
+      },
+      "status": "awaiting_approval",
+      "action": {
+        "kind": "paper_sell",
+        "assetId": "jupiter-exchange-solana",
+        "usd": 75
+      },
+      "explanation": "JUP is at $0.541500 (demo sample data) and has moved +5.68% in the last 60 minutes, which crosses the 5% threshold in rule \"jup-move-5pct-60m\". The rule fired. The proposed paper action is $75, which is above your $50 auto-approve limit, so it is waiting for your approval. No action has been taken.",
+      "hash": "22f7becb7211d224a6d84084fe16cb4f01a637c1d9ac0077ab1ec5230865958e",
+      "anchorTx": "2zozekzrmQLhj3EJmQPWRYeH7fCrJ1EWGDFSfwcUEhcgsQxtURuwQE83UMi4RQQJ27bTuFwtuBwJDxA1Us28Si6j",
+      "anchorStatus": "anchored"
+    }
+  ]
+}
